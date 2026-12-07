@@ -20,19 +20,19 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onImageSelected, i
     const file = files[0];
 
     if (!file.type.startsWith('image/')) {
-      setErrorMessage('Lütfen geçerli bir görsel dosyası seçin (JPG, PNG, JPEG).');
+      setErrorMessage('Please choose a photo file (JPG or PNG).');
       return;
     }
 
     if (file.size > 15 * 1024 * 1024) {
-      setErrorMessage('Görsel boyutu 15MB\'tan küçük olmalıdır.');
+      setErrorMessage('The photo is too large. Please use a photo smaller than 15 MB.');
       return;
     }
 
     setErrorMessage(null);
     setSelectedFile(file);
-    const url = URL.createObjectURL(file);
-    setPreviewUrl(url);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(URL.createObjectURL(file));
   };
 
   const handleDrag = (e: React.DragEvent) => {
@@ -80,51 +80,61 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onImageSelected, i
 
       {!previewUrl ? (
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Upload a leaf photo"
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
           onDragOver={handleDrag}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`glass-card p-10 rounded-2xl border-2 border-dashed transition-all duration-300 cursor-pointer text-center flex flex-col items-center justify-center space-y-4 ${
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              fileInputRef.current?.click();
+            }
+          }}
+          className={`glass-card p-8 sm:p-10 rounded-2xl border-2 border-dashed transition-all duration-300 cursor-pointer text-center flex flex-col items-center justify-center space-y-4 ${
             dragActive
               ? 'border-brand-400 bg-brand-500/10 glow-emerald scale-[1.01]'
               : 'border-slate-700/80 hover:border-brand-500/50 hover:bg-slate-850/50'
           }`}
         >
-          <div className="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center border border-slate-700 group-hover:scale-110 transition-transform">
+          <div className="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center border border-slate-700">
             <UploadCloud className="w-8 h-8 text-brand-400" />
           </div>
           <div>
             <h3 className="text-lg font-semibold text-white">
-              Bitki Yaprağı Fotoğrafı Yükleyin veya Sürükleyin
+              Take or upload a photo of one leaf
             </h3>
             <p className="text-sm text-slate-400 mt-1">
-              Desteklenen Formatlar: JPG, JPEG, PNG (Maks 15MB)
+              JPG or PNG, up to 15 MB. Tip: one leaf, daylight, fill the frame.
             </p>
           </div>
         </div>
       ) : (
-        <div className="glass-card p-6 rounded-2xl space-y-6">
+        <div className="glass-card p-4 sm:p-6 rounded-2xl space-y-5">
           <div className="relative rounded-xl overflow-hidden bg-slate-950 max-h-80 flex items-center justify-center border border-slate-800">
             <img
               src={previewUrl}
-              alt="Uploaded Leaf Preview"
-              className="max-h-80 w-auto object-contain rounded-lg"
+              alt="Selected leaf photo"
+              className="max-h-80 w-auto max-w-full object-contain rounded-lg"
             />
             <button
               onClick={clearSelection}
+              aria-label="Remove photo"
+              title="Remove photo"
               className="absolute top-3 right-3 p-2 rounded-full bg-slate-900/80 text-slate-300 hover:text-white hover:bg-rose-600 transition-colors"
-              title="Görseli Kaldır"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="flex items-center justify-between pt-2">
-            <div className="flex items-center space-x-2 text-sm text-slate-300">
-              <ImageIcon className="w-4 h-4 text-brand-400" />
-              <span className="font-mono truncate max-w-xs">{selectedFile?.name}</span>
-              <span className="text-xs text-slate-500">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+            <div className="flex items-center space-x-2 text-sm text-slate-300 min-w-0">
+              <ImageIcon className="w-4 h-4 text-brand-400 flex-shrink-0" />
+              <span className="font-mono truncate">{selectedFile?.name}</span>
+              <span className="text-xs text-slate-500 flex-shrink-0">
                 ({((selectedFile?.size || 0) / 1024 / 1024).toFixed(2)} MB)
               </span>
             </div>
@@ -132,17 +142,17 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onImageSelected, i
             <button
               onClick={handleSubmit}
               disabled={isLoading}
-              className="flex items-center space-x-2 px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-medium shadow-lg hover:shadow-brand-500/20 disabled:opacity-50 transition-all duration-200"
+              className="w-full sm:w-auto flex-shrink-0 flex items-center justify-center space-x-2 px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-medium shadow-lg hover:shadow-brand-500/20 disabled:opacity-50 transition-all duration-200"
             >
               {isLoading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>ONNX Çıkarımı Yapılıyor...</span>
+                  <span>Checking the leaf…</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="w-5 h-5" />
-                  <span>Yaprağı Analiz Et</span>
+                  <span>Analyse leaf</span>
                 </>
               )}
             </button>
@@ -151,7 +161,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onImageSelected, i
       )}
 
       {errorMessage && (
-        <div className="mt-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center space-x-3 text-rose-300 text-sm">
+        <div role="alert" className="mt-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center space-x-3 text-rose-300 text-sm">
           <AlertCircle className="w-5 h-5 flex-shrink-0" />
           <span>{errorMessage}</span>
         </div>

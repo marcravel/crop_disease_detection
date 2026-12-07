@@ -29,7 +29,7 @@ export default function BatchPage() {
       setBatchResult(res);
     } catch (err: any) {
       console.error(err);
-      setError(err.response?.data?.detail || 'Toplu analiz gerçekleştirilirken hata oluştu.');
+      setError(err.response?.data?.detail || 'The batch check failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -41,11 +41,11 @@ export default function BatchPage() {
       <div className="text-center space-y-3 pt-4">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-semibold">
           <Layers className="w-3.5 h-3.5" />
-          <span>TOPLU BİTKİ YAPRAĞI ANALİZİ</span>
+          <span>BATCH LEAF CHECK</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-white">Çoklu Yaprak Analiz Portalı</h1>
+        <h1 className="text-3xl font-extrabold text-white">Check several leaves at once</h1>
         <p className="text-sm text-slate-300 max-w-2xl mx-auto">
-          Tarlanızdan veya seranızdan topladığınız birden fazla yaprak fotoğrafını aynı anda yükleyin ve ONNX batch çıkarım yanıtlarını saniyeler içinde inceleyin.
+          Upload several leaf photos from your field or greenhouse and get a result for each one.
         </p>
       </div>
 
@@ -61,10 +61,10 @@ export default function BatchPage() {
           <div className="p-8 border-2 border-dashed border-slate-700 hover:border-brand-400 rounded-xl transition-colors flex flex-col items-center justify-center space-y-3">
             <UploadCloud className="w-10 h-10 text-brand-400" />
             <span className="text-base font-semibold text-white">
-              Birden Fazla Fotoğraf Seçin ({selectedFiles.length} Görsel Seçildi)
+              Choose several photos ({selectedFiles.length} selected)
             </span>
             <span className="text-xs text-slate-400">
-              CTRL veya SHIFT tuşunu basılı tutarak çoklu seçim yapabilirsiniz.
+              Hold CTRL or SHIFT to select more than one photo.
             </span>
           </div>
         </label>
@@ -75,7 +75,7 @@ export default function BatchPage() {
             disabled={isLoading}
             className="px-8 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-white font-semibold shadow-lg hover:shadow-brand-500/20 transition-all disabled:opacity-50"
           >
-            {isLoading ? 'Toplu Çıkarım Yapılıyor...' : `${selectedFiles.length} Adet Yaprağı Toplu Analiz Et`}
+            {isLoading ? 'Checking the leaves…' : `Analyse ${selectedFiles.length} leaves`}
           </button>
         )}
       </div>
@@ -90,11 +90,11 @@ export default function BatchPage() {
         <div className="space-y-6 pt-4">
           <div className="flex items-center justify-between glass-card p-4 rounded-xl">
             <span className="text-sm font-semibold text-white">
-              Toplu Analiz Tamamlandı ({batchResult.total_images} Görsel)
+              Done ({batchResult.total_images} photos)
             </span>
             <span className="flex items-center space-x-1.5 text-xs text-brand-300 font-mono">
               <Clock className="w-3.5 h-3.5" />
-              <span>Toplam Süre: {batchResult.total_latency_ms} ms</span>
+              <span>Total time: {Math.round(batchResult.total_latency_ms)} ms</span>
             </span>
           </div>
 
@@ -105,7 +105,7 @@ export default function BatchPage() {
                 <div key={idx} className="glass-card p-5 rounded-xl space-y-3">
                   <div className="flex items-center justify-between text-xs text-slate-400">
                     <span className="font-mono truncate max-w-[200px]">{pred.filename}</span>
-                    <span className="font-mono text-brand-400">{pred.latency_ms} ms</span>
+                    <span className="font-mono text-brand-400">{Math.round(pred.latency_ms)} ms</span>
                   </div>
 
                   <div className="flex items-center space-x-3">
@@ -114,10 +114,10 @@ export default function BatchPage() {
                     </div>
                     <div>
                       <h4 className="text-base font-bold text-white">
-                        {pred.disease_info?.name_tr || pred.top_prediction.class_name}
+                        {pred.disease_info?.name_en || pred.top_prediction.class_name.replace(/_+/g, ' ')}
                       </h4>
                       <span className="text-xs font-mono font-semibold text-brand-300">
-                        Güven: %{pred.top_prediction.confidence.toFixed(1)}
+                        Confidence: {pred.top_prediction.confidence.toFixed(1)}%
                       </span>
                     </div>
                   </div>

@@ -10,7 +10,7 @@
 ## 📌 Project Overview
 This repository contains the complete end-to-end implementation for **Internship Part 1 (Staj-I: Model Engineering & Fine-Tuning)** and **Internship Part 2 (Staj-II: Web Application & Production Deployment)** of the **Crop Disease Detection Platform**.
 
-The platform enables farmers and agricultural engineers to upload leaf imagery of **Tomato, Potato, and Pepper Bell** plants, delivering real-time deep learning inference (<50ms latency) via **ONNX Runtime**, top-k class probability distributions, and comprehensive agricultural treatment recommendations.
+The platform enables farmers and agricultural engineers to upload leaf imagery of **Tomato, Potato, and Pepper Bell** plants, delivering deep learning inference (about 100 ms per photo on a laptop CPU, see `docs/BASELINE.md`) via **ONNX Runtime**, top-k class probability distributions, and comprehensive agricultural treatment recommendations.
 
 ---
 
@@ -66,18 +66,24 @@ PYTHONPATH=. pytest backend/tests/test_predict_api.py
 
 ## 📊 Quantitative Benchmarks & Results
 
-### 1. Lab Model Performance (PlantVillage Test Set)
-- **Overall Accuracy:** `99.27%`
-- **Macro Average F1-Score:** `0.99`
-- **Weighted Average F1-Score:** `0.99`
+Source of every number below: `results/*.json` (details in `docs/PROTOTYPE_FACTS.md`). The served model is the field-augmented ResNet-18 checkpoint (epoch 6), see `checkpoints/MODEL_SOURCE.txt`.
 
-### 2. Real-World Field Adaptation (PlantDoc Benchmark)
-- **Zero-Shot Baseline Accuracy:** `15.69%`
-- **Post Fine-Tuning Accuracy:** `22.55%`
-- **Domain Adaptation Gain:** `+6.86%`
+### 1. Lab Model Performance (PlantVillage Test Set, 2,065 images)
+- **Overall Accuracy:** `96.13%`
+- **Macro Average F1-Score:** `0.940`
+- **Weighted Average F1-Score:** `0.961`
+
+### 2. Real-World Field Photos (PlantDoc Test Set, 102 images)
+- **Zero-Shot Accuracy:** `26.47%`
+- **After Fine-Tuning:** `26.47%` (no gain)
+
+Earlier numbers in the logbooks (99.27% lab, 15.69% → 22.55% field) belong to an earlier model and have no results file in this repo.
 
 ---
 
 ## 📝 Internship Daily Logbooks
-- **Staj-I Logbook (Days 1–20):** [LOGBOOK.md](file:///home/anjaravel/Code/crop-disease-detector/LOGBOOK.md)
-- **Staj-II Logbook (Days 1–20):** [LOGBOOK_STAJ2.md](file:///home/anjaravel/Code/crop-disease-detector/LOGBOOK_STAJ2.md)
+- **Staj-I Logbook (Days 1–20):** [LOGBOOK.md](LOGBOOK.md)
+- **Staj-II Logbook (Days 1–20):** [LOGBOOK_STAJ2.md](LOGBOOK_STAJ2.md)
+
+## 🪟 Windows
+Windows commands, model setup and tests: [docs/RUNBOOK.md](docs/RUNBOOK.md).

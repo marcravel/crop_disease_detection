@@ -1,6 +1,9 @@
 """
 Agricultural Disease Knowledge Base for 15 PlantVillage Classes.
 Provides symptoms, organic treatments, chemical treatments, and prevention protocols.
+
+Text fields are in English (translated from the original Turkish entries).
+`name_tr` keeps the original Turkish name.
 """
 
 DISEASE_KNOWLEDGE_BASE = {
@@ -11,25 +14,25 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Pepper",
         "is_healthy": False,
         "severity": "Moderate to High",
-        "description": "Xanthomonas bakterisinin neden olduğu, yapraklarda sulu koyu lekeler ve meyvelerde kabarık lekelere yol açan yaygın bir hastalık.",
+        "description": "A common disease caused by Xanthomonas bacteria. It causes water-soaked dark spots on leaves and raised spots on fruit.",
         "symptoms": [
-            "Yapraklarda küçük, yağmsı/sulu sarımsı yeşil lekeler",
-            "Lekelerin zamanla kahverengileşmesi ve kuruması",
-            "Yaprakların dökülmesi ve meyvede içbükey koyu noktalar"
+            "Small, greasy or water-soaked yellowish-green spots on leaves",
+            "Spots turn brown and dry out over time",
+            "Leaf drop and sunken dark spots on fruit"
         ],
         "organic_treatment": [
-            "Bakır bazlı organik fungisitler uygulanması",
-            "Enfekte olmuş yaprak ve bitki kalıntılarının derhal imha edilmesi",
-            "Neem yağı (tesbih ağacı yağı) püskürtülmesi"
+            "Apply copper-based organic fungicides",
+            "Remove and destroy infected leaves and plant debris immediately",
+            "Spray neem oil"
         ],
         "chemical_treatment": [
-            "Bakır hidroksit veya bakır oksiklorür içerikli bakterisitler",
-            "Mankozeb ile kombine bakır spreyleri"
+            "Bactericides containing copper hydroxide or copper oxychloride",
+            "Copper sprays combined with mancozeb"
         ],
         "prevention": [
-            "Sertifikalı hastalıksız tohum kullanımı",
-            "Damlama sulama kullanarak yaprakların ıslanmasını önleme",
-            "Bitkiler arası yeterli havalandırma mesafesi bırakma"
+            "Use certified disease-free seed",
+            "Use drip irrigation to keep leaves dry",
+            "Leave enough space between plants for air flow"
         ]
     },
     "Pepper__bell___healthy": {
@@ -39,13 +42,13 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Pepper",
         "is_healthy": True,
         "severity": "None",
-        "description": "Bitkide herhangi bir hastalık veya zararlı belirtisi tespit edilmemiştir. Canlı yeşil doku ve düzenli gelişim mevcuttur.",
-        "symptoms": ["Leke, sararma veya deformasyon yoktur."],
-        "organic_treatment": ["Rutin organik gübreleme ve kompost takviyesi."],
-        "chemical_treatment": ["Kimyasal müdahaleye gerek yoktur."],
+        "description": "No sign of disease or pests was found on the plant. The tissue is bright green and growth is regular.",
+        "symptoms": ["No spots, yellowing or deformation."],
+        "organic_treatment": ["Routine organic fertilising and compost."],
+        "chemical_treatment": ["No chemical treatment needed."],
         "prevention": [
-            "Düzenli sulama ve dengeli besleme",
-            "Toprak neminin ve havalandırmasının korunması"
+            "Regular watering and balanced feeding",
+            "Keep good soil moisture and aeration"
         ]
     },
     "Potato___Early_blight": {
@@ -55,23 +58,23 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Potato",
         "is_healthy": False,
         "severity": "Moderate",
-        "description": "Alternaria solani mantarının yol açtığı, yaşlı yapraklarda konsantrik (hedef tahtası şeklinde) halkalı kahverengi lekelere neden olan fungal hastalık.",
+        "description": "A fungal disease caused by Alternaria solani. It causes brown spots with concentric rings (target pattern) on older leaves.",
         "symptoms": [
-            "Yapraklarda konsantrik daireli koyu kahverengi lekeler",
-            "Leke etrafında sarı hale oluşumu",
-            "Alt yapraklardan başlayarak yukarı doğru kuruma"
+            "Dark brown spots with concentric rings on leaves",
+            "Yellow halo around the spots",
+            "Leaves dry out from the bottom of the plant upwards"
         ],
         "organic_treatment": [
-            "Kükürt veya bakır sülfat spreyleri",
-            "Aşırı azotlu gübrelemeden kaçınma"
+            "Sulphur or copper sulphate sprays",
+            "Avoid too much nitrogen fertiliser"
         ],
         "chemical_treatment": [
-            "Chlorothalonil veya Mancozeb etken maddeli fungisitler",
-            "Azoxystrobin veya Pyraclostrobin uygulaması"
+            "Fungicides with chlorothalonil or mancozeb",
+            "Azoxystrobin or pyraclostrobin"
         ],
         "prevention": [
-            "En az 3 yıllık ekim nöbeti (münavebe) uygulanması",
-            "Hasat sonrası bitki artıklarının temizlenmesi"
+            "Crop rotation of at least 3 years",
+            "Clear plant debris after harvest"
         ]
     },
     "Potato___Late_blight": {
@@ -81,23 +84,23 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Potato",
         "is_healthy": False,
         "severity": "Severe",
-        "description": "Phytophthora infestans oomiseti tarafından oluşturulan, elverişli nemli koşullarda tarlayı günler içinde yok edebilen yıkıcı hastalık.",
+        "description": "A destructive disease caused by the oomycete Phytophthora infestans. In humid conditions it can destroy a field within days.",
         "symptoms": [
-            "Yaprak uçlarında ve kenarlarında düzensiz su emmiş koyu lekeler",
-            "Nemli havalarda yaprak altında beyaz küf tabakası",
-            "Yumrularda kahverengi çürüklük ve kötü koku"
+            "Irregular, water-soaked dark spots on leaf tips and edges",
+            "White mould on the underside of leaves in humid weather",
+            "Brown rot and bad smell in tubers"
         ],
         "organic_treatment": [
-            "Erken evrede koruyucu bordo bulamacı uygulaması",
-            "Hasta bitki kısımlarının yakılarak imhası"
+            "Protective Bordeaux mixture at an early stage",
+            "Burn and destroy diseased plant parts"
         ],
         "chemical_treatment": [
-            "Metalaxyl + Mancozeb kombinasyonları",
-            "Dimethomorph veya Propamocarb sistemik fungisitleri"
+            "Metalaxyl + mancozeb combinations",
+            "Systemic fungicides with dimethomorph or propamocarb"
         ],
         "prevention": [
-            "Dirençli patates çeşitlerinin seçilmesi",
-            "Yaprakların kuru kalması için damlama sulama tercihi"
+            "Choose resistant potato varieties",
+            "Prefer drip irrigation so leaves stay dry"
         ]
     },
     "Potato___healthy": {
@@ -107,11 +110,11 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Potato",
         "is_healthy": True,
         "severity": "None",
-        "description": "Patates bitkisi yaprakları sağlıklı, lekesiz ve güçlü yapılıdır.",
-        "symptoms": ["Hastalık belirtisi gözlenmemektedir."],
-        "organic_treatment": ["Dengeli organik gübreleme."],
-        "chemical_treatment": ["Gerek yoktur."],
-        "prevention": ["Rutin tarımsal bakım ve kontrol."]
+        "description": "The potato leaves are healthy, spot-free and strong.",
+        "symptoms": ["No sign of disease."],
+        "organic_treatment": ["Balanced organic fertilising."],
+        "chemical_treatment": ["Not needed."],
+        "prevention": ["Routine crop care and checks."]
     },
     "Tomato_Bacterial_spot": {
         "disease_id": "Tomato_Bacterial_spot",
@@ -120,23 +123,23 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Moderate to High",
-        "description": "Xanthomonas vesicatoria türlerinin neden olduğu, yaprak ve meyvede koyu lekeler ile verim kaybına yol açan bakteriyel enfeksiyon.",
+        "description": "A bacterial infection caused by Xanthomonas vesicatoria species. It causes dark spots on leaves and fruit and reduces yield.",
         "symptoms": [
-            "Yapraklarda ve gövdede küçük (1-3 mm) siyah/kahverengi lekeler",
-            "Lekelerin çevresinde sarı halkalar ve yaprak delinmesi",
-            "Meyve üzerinde pürüzlü kabarık lekelenmeler"
+            "Small (1-3 mm) black or brown spots on leaves and stems",
+            "Yellow rings around the spots, holes in leaves",
+            "Rough, raised spots on fruit"
         ],
         "organic_treatment": [
-            "Bakır içerikli bilesikler ve bakır sabunu",
-            "Bakteriyel yayılımı azaltmak için budama araçlarının sterilizasyonu"
+            "Copper compounds and copper soap",
+            "Sterilise pruning tools to limit bacterial spread"
         ],
         "chemical_treatment": [
-            "Bakır hidroksit + Mankozeb sprey karışımları",
-            "Streptomisin (izin verilen bölgelerde)"
+            "Copper hydroxide + mancozeb spray mixtures",
+            "Streptomycin (where permitted)"
         ],
         "prevention": [
-            "Yağmurlama sulamadan kaçınılması",
-            "Temiz tohum ve fidelik kullanımı"
+            "Avoid sprinkler irrigation",
+            "Use clean seed and seedlings"
         ]
     },
     "Tomato_Early_blight": {
@@ -146,22 +149,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Moderate",
-        "description": "Alternaria solani mantarının yol açtığı, hedef tahtası desenli halkalı lekeler içeren fungal hastalık.",
+        "description": "A fungal disease caused by Alternaria solani, with ring-shaped spots in a target pattern.",
         "symptoms": [
-            "Yaşlı yapraklarda halkalı siyah-kahverengi lekeler",
-            "Yaprakların sararıp kuruması ve dökülmesi",
-            "Gövdede içbükey lezyonlar"
+            "Black-brown ring spots on older leaves",
+            "Leaves turn yellow, dry out and fall",
+            "Sunken lesions on the stem"
         ],
         "organic_treatment": [
-            "Kükürt tozu veya bakır spreyi",
-            "Toprağın yapraklara sıçramasını önlemek için malçlama"
+            "Sulphur dust or copper spray",
+            "Mulch to stop soil splashing onto leaves"
         ],
         "chemical_treatment": [
-            "Klorotalonil, Mankozeb veya Difenokonazol fungisitleri"
+            "Chlorothalonil, mancozeb or difenoconazole fungicides"
         ],
         "prevention": [
-            "Bitki alt yapraklarının budanması",
-            "Solanaceae familyası dışındaki ürünlerle ekim nöbeti"
+            "Prune the lower leaves",
+            "Rotate with crops outside the Solanaceae family"
         ]
     },
     "Tomato_Late_blight": {
@@ -171,22 +174,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Severe",
-        "description": "Phytophthora infestans kökenli, soğuk ve nemli havalarda hızla yayılarak tüm tarlayı tehdit eden tehlikeli hastalık.",
+        "description": "A dangerous disease caused by Phytophthora infestans. It spreads fast in cool, humid weather and can threaten the whole field.",
         "symptoms": [
-            "Gri-yeşil renkli, su emmiş hızla büyüyen lekeler",
-            "Yaprak altında nemli koşullarda beyaz spor tabakası",
-            "Gövde ve meyvede sert kahverengi çürümeler"
+            "Grey-green, water-soaked spots that grow quickly",
+            "White spore layer under leaves in humid conditions",
+            "Hard brown rot on stems and fruit"
         ],
         "organic_treatment": [
-            "Bordo bulamacı koruyucu uygulaması",
-            "Enfekte olmuş tüm bitki organlarının sökülüp yakılması"
+            "Protective Bordeaux mixture",
+            "Pull out and burn all infected plant parts"
         ],
         "chemical_treatment": [
-            "Metalaksil, Kymoxanil, Dimetomorf etken maddeli fungisitler"
+            "Fungicides with metalaxyl, cymoxanil or dimethomorph"
         ],
         "prevention": [
-            "Sera ve tarla havalandırmasının artırılması",
-            "Erken uyarı sistemlerinin izlenmesi"
+            "Improve greenhouse and field ventilation",
+            "Follow early-warning systems"
         ]
     },
     "Tomato_Leaf_Mold": {
@@ -196,22 +199,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Moderate",
-        "description": "Passalora fulva (Cladosporium fulvum) mantarının özellikle seralarda yüksek nem koşullarında oluşturduğu yaprak küfü.",
+        "description": "Leaf mould caused by the fungus Passalora fulva (Cladosporium fulvum), mainly in greenhouses with high humidity.",
         "symptoms": [
-            "Yaprak üst yüzeyinde soluk yeşil/sarı lekeler",
-            "Yaprak alt yüzeyinde kadifemsi zeytin yeşili/kahverengi küf tabakası",
-            "Yaprakların kıvrılması ve kuruması"
+            "Pale green or yellow spots on the upper leaf surface",
+            "Velvety olive-green to brown mould on the underside",
+            "Leaves curl and dry out"
         ],
         "organic_treatment": [
-            "Sera neminin %85'in altına düşürülmesi",
-            "Bakır esaslı mantar ilaçları"
+            "Bring greenhouse humidity below 85%",
+            "Copper-based fungicides"
         ],
         "chemical_treatment": [
-            "Difenoconazole, Chlorothalonil veya Myclobutanil fungisitleri"
+            "Difenoconazole, chlorothalonil or myclobutanil fungicides"
         ],
         "prevention": [
-            "Sera havalandırma fanlarının çalıştırılması",
-            "Bitki sıklığının azaltılması"
+            "Run greenhouse ventilation fans",
+            "Reduce plant density"
         ]
     },
     "Tomato_Septoria_leaf_spot": {
@@ -221,22 +224,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Moderate",
-        "description": "Septoria lycopersici mantarının neden olduğu, çok sayıda küçük gri merkezli yuvarlak lekelerle karakterize hastalık.",
+        "description": "A disease caused by the fungus Septoria lycopersici, with many small round spots that have grey centres.",
         "symptoms": [
-            "Yapraklarda koyu kenarlı, gri/beyaz merkezli çok sayıda küçük nokta",
-            "Merkezde siyah küçük piknit yapıları",
-            "Erken yaprak dökümü"
+            "Many small spots with dark edges and grey or white centres",
+            "Small black dots (pycnidia) in the centre",
+            "Early leaf drop"
         ],
         "organic_treatment": [
-            "Bakır bazlı fungisit çözeltileri",
-            "Malç uygulaması ile spora temasın kesilmesi"
+            "Copper-based fungicide solutions",
+            "Mulch to stop contact with spores"
         ],
         "chemical_treatment": [
-            "Mancozeb, Chlorothalonil veya Azoxystrobin"
+            "Mancozeb, chlorothalonil or azoxystrobin"
         ],
         "prevention": [
-            "Hasat artıkları imhası",
-            "Sulamanın sabah saatlerinde yapılması"
+            "Destroy crop residues after harvest",
+            "Water in the morning"
         ]
     },
     "Tomato_Spider_mites_Two_spotted_spider_mite": {
@@ -246,22 +249,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Moderate to High",
-        "description": "Tetranychus urticae isimli küçük akarın yaprak özsuyunu emerek sararmalara ve ince ağ yapısına yol açması durumu.",
+        "description": "The small mite Tetranychus urticae sucks leaf sap, causing yellowing and fine webbing.",
         "symptoms": [
-            "Yaprak üst yüzeyinde sarı/gümüşi ince noktalanmalar",
-            "Yaprak altlarında ve filizlerde ince ağ yapıları",
-            "Yaprakların bronzlaşıp kuruması"
+            "Fine yellow or silvery dots on the upper leaf surface",
+            "Fine webbing under leaves and on shoots",
+            "Leaves turn bronze and dry out"
         ],
         "organic_treatment": [
-            "Potasyum sabunu (Akarasit sabunlar)",
-            "Neem yağı veya doğal avcı akar (Phytoseiulus persimilis) salımı"
+            "Potassium soap (acaricidal soaps)",
+            "Neem oil or release of the predatory mite Phytoseiulus persimilis"
         ],
         "chemical_treatment": [
-            "Abamectin, Spiromesifen veya Bifenazate içerikli akarisitler"
+            "Acaricides with abamectin, spiromesifen or bifenazate"
         ],
         "prevention": [
-            "Sera neme dengesinin korunması (kuru sıcak havayı severler)",
-            "Yabancı ot mücadelesi"
+            "Keep greenhouse humidity balanced (mites like dry, hot air)",
+            "Weed control"
         ]
     },
     "Tomato__Target_Spot": {
@@ -271,22 +274,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Moderate",
-        "description": "Corynespora cassiicola mantarının neden olduğu, yapraklarda ve meyvelerde hedef tahtasına benzer lekeler oluşturan hastalık.",
+        "description": "A disease caused by the fungus Corynespora cassiicola, with target-like spots on leaves and fruit.",
         "symptoms": [
-            "Yapraklarda açık kahverengi merkezli, belirgin kenarlı dairesel lekeler",
-            "Meyvelerde çökük çürüklük noktaları",
-            "Gövde üzerinde lezyonlar"
+            "Round spots with light brown centres and clear edges on leaves",
+            "Sunken rot spots on fruit",
+            "Lesions on the stem"
         ],
         "organic_treatment": [
-            "Bakır bazlı organik mantar koruyucuları",
-            "Budama ile hava akışının artırılması"
+            "Copper-based organic fungicides",
+            "Prune to improve air flow"
         ],
         "chemical_treatment": [
-            "Boscalid, Pyraclostrobin veya Chlorothalonil"
+            "Boscalid, pyraclostrobin or chlorothalonil"
         ],
         "prevention": [
-            "Yüksek nemden kaçınma",
-            "Münavebe uygulanması"
+            "Avoid high humidity",
+            "Crop rotation"
         ]
     },
     "Tomato__Tomato_YellowLeaf__Curl_Virus": {
@@ -296,22 +299,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "Severe",
-        "description": "Beyazsinek (Bemisia tabaci) vektörü ile taşınan, bitkide bodurlaşma, yaprak sararması ve kıvrılmaya yol açan virüs hastalığı.",
+        "description": "A virus spread by the whitefly (Bemisia tabaci). It causes stunting, yellowing and curling of leaves.",
         "symptoms": [
-            "Yaprak kenarlarında yukarı doğru içbükey kıvrılma ve çanaklaşma",
-            "Yaprak damar aralarında şiddetli sararma",
-            "Bitkide bodurlaşma ve meyve bağlama durması"
+            "Leaf edges curl upwards into a cup shape",
+            "Strong yellowing between leaf veins",
+            "Stunted plants and fruit set stops"
         ],
         "organic_treatment": [
-            "Sarı yapışkan tuzaklar ile beyazsinek mücadelesi",
-            "Virüslü bitkilerin derhal sökülüp imha edilmesi"
+            "Yellow sticky traps against whitefly",
+            "Pull out and destroy infected plants immediately"
         ],
         "chemical_treatment": [
-            "Virüslere doğrudan ilaç yoktur; vektör beyazsinek için Imidacloprid, Acetamiprid veya Spirotetramat insektisitleri"
+            "There is no direct cure for viruses; insecticides with imidacloprid, acetamiprid or spirotetramat against the whitefly vector"
         ],
         "prevention": [
-            "Tül/tülnet ile seraların beyazsineğe karşı korunması",
-            "Dirençli (TYLCV tolerant) fide kullanımı"
+            "Protect greenhouses from whitefly with insect netting",
+            "Use resistant (TYLCV-tolerant) seedlings"
         ]
     },
     "Tomato__Tomato_mosaic_virus": {
@@ -321,22 +324,22 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": False,
         "severity": "High",
-        "description": "Mekanik temas ve tohumla kolayca bulaşan, yapraklarda alacalı yeşil-sarı mozaik desenleri oluşturan virüs.",
+        "description": "A virus that spreads easily by touch and through seed. It causes a mottled green-yellow mosaic pattern on leaves.",
         "symptoms": [
-            "Yapraklarda açık ve koyu yeşil alacalı mozaik deseni",
-            "Yapraklarda büzüşme, daralma (eğrelti otu görünümü)",
-            "Meyve iç dokusunda kahverengileşme"
+            "Light and dark green mottled mosaic pattern on leaves",
+            "Puckered, narrow leaves (fern-like look)",
+            "Browning inside the fruit"
         ],
         "organic_treatment": [
-            "Hastalıklı bitkilerin sökülmesi",
-            "İşlemler sırasında ellerin ve aletlerin süt veya çamaşır suyu çözeltisi ile dezenfeksiyonu"
+            "Remove diseased plants",
+            "Disinfect hands and tools with milk or a bleach solution during work"
         ],
         "chemical_treatment": [
-            "Virüslere karşı doğrudan kimyasal ilaç yoktur. Hijyen önlemleri esastır."
+            "There is no direct chemical cure for viruses. Hygiene is essential."
         ],
         "prevention": [
-            "Sertifikalı virüssüz tohum",
-            "Tütün ürünleri kullanan çalışanların hijyen kurallarına uyması"
+            "Certified virus-free seed",
+            "Workers who use tobacco products must follow hygiene rules"
         ]
     },
     "Tomato_healthy": {
@@ -346,13 +349,13 @@ DISEASE_KNOWLEDGE_BASE = {
         "crop_type": "Tomato",
         "is_healthy": True,
         "severity": "None",
-        "description": "Domates bitkisi yaprakları canlı yeşil, düzgün formda ve tamamen sağlıklıdır.",
-        "symptoms": ["Herhangi bir enfeksiyon veya zararlı izi bulunmamaktadır."],
-        "organic_treatment": ["Düzenli kompost şerbeti veya sıvı organik gübre."],
-        "chemical_treatment": ["İlaçlama gereksizdir."],
+        "description": "The tomato leaves are bright green, well formed and fully healthy.",
+        "symptoms": ["No sign of infection or pests."],
+        "organic_treatment": ["Regular compost tea or liquid organic fertiliser."],
+        "chemical_treatment": ["No spraying needed."],
         "prevention": [
-            "Düzenli sulama ve dengeli gübreleme",
-            "Periyodik tarla/sera kontrolleri"
+            "Regular watering and balanced fertilising",
+            "Regular field or greenhouse checks"
         ]
     }
 }
@@ -368,7 +371,7 @@ def get_disease_info(class_name: str) -> dict:
         "crop_type": "Unknown",
         "is_healthy": "healthy" in class_name.lower(),
         "severity": "Unknown",
-        "description": "Detaylı bilgi bulunamadı.",
+        "description": "No detailed information available.",
         "symptoms": [],
         "organic_treatment": [],
         "chemical_treatment": [],
