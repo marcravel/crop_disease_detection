@@ -1,0 +1,7 @@
+﻿crop_disease_model.onnx
+- Re-exported on 2026-12-07 from D:\BACKUP FROM GNOME\Code\Code\crop-disease-detector\checkpoints\best_crop_model.pth
+  (epoch 6, best_acc 0.9598, best_loss 0.1233; field-aug ResNet-18; matches results/training_log.csv).
+- Exporter: torch.onnx.export, opset 17, single file, input 'input' (N,3,224,224), output 'output' (N,15).
+- Checks: PyTorch checkpoint on reproduced test split = 0.9613 (matches results/plantvillage_metrics.json);
+  this ONNX through backend preprocessing = 0.9632 (1989/2065); max |torch-onnx| = 9.5e-07.
+previous_2026-08-24/  = the ONNX pair that was served before (63.7% on the same test split). Kept, not used.
