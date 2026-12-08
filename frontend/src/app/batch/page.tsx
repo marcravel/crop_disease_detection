@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { predictBatchImages } from '@/services/apiService';
 import { BatchPredictionResponse } from '@/types';
-import { Layers, UploadCloud, CheckCircle2, AlertTriangle, Clock } from 'lucide-react';
+import { UploadCloud, CheckCircle2, AlertTriangle, Clock, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function BatchPage() {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -36,20 +36,20 @@ export default function BatchPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto">
-      
-      <div className="text-center space-y-3 pt-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-semibold">
-          <Layers className="w-3.5 h-3.5" />
+    <div className="space-y-8 max-w-4xl mx-auto">
+      <div className="space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-leaf/[0.08] border border-mist text-olive-press field-tag">
           <span>BATCH LEAF CHECK</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-white">Check several leaves at once</h1>
-        <p className="text-sm text-slate-300 max-w-2xl mx-auto">
+        <h1 className="font-serif font-light text-[40px] sm:text-[54px] leading-[1.02] tracking-[-0.03em] text-forest-ink">
+          Check several leaves at once
+        </h1>
+        <p className="text-base text-sage-gray leading-relaxed max-w-2xl">
           Upload several leaf photos from your field or greenhouse and get a result for each one.
         </p>
       </div>
 
-      <div className="glass-card p-8 rounded-2xl space-y-6 text-center">
+      <div className="specimen-card p-5 sm:p-8 space-y-6 text-center">
         <label className="block cursor-pointer">
           <input
             type="file"
@@ -58,65 +58,92 @@ export default function BatchPage() {
             onChange={handleFileChange}
             className="hidden"
           />
-          <div className="p-8 border-2 border-dashed border-slate-700 hover:border-brand-400 rounded-xl transition-colors flex flex-col items-center justify-center space-y-3">
-            <UploadCloud className="w-10 h-10 text-brand-400" />
-            <span className="text-base font-semibold text-white">
+          <div className="p-6 sm:p-8 border border-dashed border-lichen hover:border-forest-ink bg-linen rounded-[8px] transition-colors flex flex-col items-center justify-center space-y-3">
+            <div className="w-11 h-11 rounded-full bg-bone border border-mist flex items-center justify-center">
+              <UploadCloud className="w-5 h-5 text-olive-press" strokeWidth={1.35} />
+            </div>
+            <span className="text-base font-medium text-forest-ink">
               Choose several photos ({selectedFiles.length} selected)
             </span>
-            <span className="text-xs text-slate-400">
-              Hold CTRL or SHIFT to select more than one photo.
+            <span className="text-xs text-sage-gray">
+              Select multiple JPG or PNG leaf photos at once.
             </span>
           </div>
         </label>
 
         {selectedFiles.length > 0 && (
           <button
+            type="button"
             onClick={handleBatchAnalyze}
             disabled={isLoading}
-            className="px-8 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-white font-semibold shadow-lg hover:shadow-brand-500/20 transition-all disabled:opacity-50"
+            className="btn-primary-pill w-full sm:w-auto text-sm"
           >
-            {isLoading ? 'Checking the leaves…' : `Analyse ${selectedFiles.length} leaves`}
+            {isLoading ? (
+              <span>Checking the leaves…</span>
+            ) : (
+              <>
+                <span>Analyse {selectedFiles.length} leaves</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              </>
+            )}
           </button>
         )}
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm text-center">
-          {error}
+        <div
+          role="alert"
+          className="p-4 rounded-[10px] bg-surface-glow border border-crimson-specimen shadow-subtle flex items-start gap-3 text-crimson-specimen text-sm"
+        >
+          <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+          <span>{error}</span>
         </div>
       )}
 
       {batchResult && (
-        <div className="space-y-6 pt-4">
-          <div className="flex items-center justify-between glass-card p-4 rounded-xl">
-            <span className="text-sm font-semibold text-white">
+        <div className="space-y-4 pt-2">
+          <div className="specimen-panel p-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-medium text-forest-ink">
               Done ({batchResult.total_images} photos)
             </span>
-            <span className="flex items-center space-x-1.5 text-xs text-brand-300 font-mono">
-              <Clock className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 field-tag text-sage-gray">
+              <Clock className="w-3.5 h-3.5 text-sage-leaf" strokeWidth={1.5} />
               <span>Total time: {Math.round(batchResult.total_latency_ms)} ms</span>
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {batchResult.predictions.map((pred, idx) => {
-              const isHealthy = pred.disease_info?.is_healthy ?? pred.top_prediction.class_name.toLowerCase().includes('healthy');
+              const isHealthy =
+                pred.disease_info?.is_healthy ??
+                pred.top_prediction.class_name.toLowerCase().includes('healthy');
               return (
-                <div key={idx} className="glass-card p-5 rounded-xl space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-400">
-                    <span className="font-mono truncate max-w-[200px]">{pred.filename}</span>
-                    <span className="font-mono text-brand-400">{Math.round(pred.latency_ms)} ms</span>
+                <div key={idx} className="specimen-card p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-xs text-sage-gray font-mono">
+                    <span className="truncate">{pred.filename}</span>
+                    <span className="flex-shrink-0">{Math.round(pred.latency_ms)} ms</span>
                   </div>
 
-                  <div className="flex items-center space-x-3">
-                    <div className={`p-2 rounded-lg ${isHealthy ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}`}>
-                      {isHealthy ? <CheckCircle2 className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={`p-2 rounded-full border flex-shrink-0 ${
+                        isHealthy
+                          ? 'bg-sage-leaf/15 text-olive-press border-sage-leaf/40'
+                          : 'bg-crimson-specimen/[0.07] text-crimson-specimen border-crimson-specimen/40'
+                      }`}
+                    >
+                      {isHealthy ? (
+                        <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4" strokeWidth={1.5} />
+                      )}
                     </div>
-                    <div>
-                      <h4 className="text-base font-bold text-white">
-                        {pred.disease_info?.name_en || pred.top_prediction.class_name.replace(/_+/g, ' ')}
-                      </h4>
-                      <span className="text-xs font-mono font-semibold text-brand-300">
+                    <div className="min-w-0">
+                      <h2 className="text-base font-medium text-forest-ink">
+                        {pred.disease_info?.name_en ||
+                          pred.top_prediction.class_name.replace(/_+/g, ' ')}
+                      </h2>
+                      <span className="font-mono text-xs text-sage-gray">
                         Confidence: {pred.top_prediction.confidence.toFixed(1)}%
                       </span>
                     </div>
@@ -127,7 +154,6 @@ export default function BatchPage() {
           </div>
         </div>
       )}
-
     </div>
   );
 }

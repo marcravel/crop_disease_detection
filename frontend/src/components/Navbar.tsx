@@ -23,65 +23,73 @@ export const Navbar: React.FC = () => {
       .catch(() => setIsOnline(false));
   }, []);
 
-  const statusLabel = isOnline === null ? 'Connecting…' : isOnline ? 'Ready' : 'Offline';
+  const statusLabel = isOnline === null ? 'Connecting' : isOnline ? 'Ready' : 'Offline';
 
   return (
-    <header className="sticky top-0 z-50 glass-nav">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 bg-linen/95 backdrop-blur-sm border-b border-mist">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 gap-3">
-
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
-              <Leaf className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-white via-slate-200 to-brand-300 bg-clip-text text-transparent">
+          {/* Brand wordmark */}
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 group min-w-0 py-1.5 rounded-full"
+          >
+            <span className="w-8 h-8 rounded-full border border-lichen bg-bone flex items-center justify-center flex-shrink-0 group-hover:border-forest-ink transition-colors">
+              <Leaf className="w-4 h-4 text-olive-press" strokeWidth={1.35} />
+            </span>
+            <span className="text-[17px] font-medium tracking-[-0.02em] text-forest-ink">
               Agrilens
+            </span>
+            <span className="hidden sm:inline-block field-tag text-[10px] text-sage-gray border-l border-mist pl-2.5">
+              Field Journal
             </span>
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const Icon = link.icon;
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-[0.01em] transition-colors ${
                     isActive
-                      ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'bg-eucalyptus/70 text-forest-ink'
+                      : 'text-sage-gray hover:text-forest-ink hover:bg-bone'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  <span>{link.label}</span>
+                  {link.label}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Server status */}
+          {/* Server status pill */}
           <div
-            className="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs flex-shrink-0"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-bone border border-mist flex-shrink-0"
             title={isOnline ? 'Analysis server is ready' : 'Analysis server is not reachable'}
           >
             <span
-              className={`w-2 h-2 rounded-full ${
+              className={`w-2 h-2 rounded-full flex-shrink-0 ${
                 isOnline === null
-                  ? 'bg-slate-500'
+                  ? 'bg-sage-mist'
                   : isOnline
-                  ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
-                  : 'bg-rose-500 shadow-[0_0_8px_#f43f5e]'
+                  ? 'bg-sage-leaf'
+                  : 'bg-crimson-specimen'
               }`}
             />
-            <span className="text-slate-300">{statusLabel}</span>
+            <span className="field-tag text-[10px] text-olive-press">
+              {statusLabel}
+            </span>
           </div>
         </div>
 
         {/* Mobile navigation */}
-        <nav className="md:hidden flex items-center justify-between gap-1 pb-2">
+        <nav
+          aria-label="Mobile primary"
+          className="md:hidden flex items-center justify-between gap-1.5 pb-2.5 pt-1 border-t border-mist/60"
+        >
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -89,14 +97,14 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex-1 flex items-center justify-center space-x-1.5 px-2 py-2 rounded-lg text-xs font-medium ${
+                className={`flex-auto min-h-[40px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30'
-                    : 'text-slate-300 hover:bg-slate-800/50'
+                    ? 'bg-forest-ink text-linen'
+                    : 'bg-bone/70 text-olive-press border border-mist hover:border-lichen'
                 }`}
               >
-                <Icon className="w-4 h-4 flex-shrink-0" />
-                <span className="truncate">{link.label}</span>
+                <Icon className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
+                <span>{link.label}</span>
               </Link>
             );
           })}
