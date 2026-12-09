@@ -6,3 +6,7 @@ dist/
 npm-debug.log*
 .env
 .env.*
+
+# The root .gitignore ignores every folder named "data/" (training datasets).
+# Re-include this one: it holds the site's content and is needed to build.
+!src/data/
