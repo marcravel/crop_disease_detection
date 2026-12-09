@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Newsreader, Fragment_Mono } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -30,7 +30,13 @@ const fragmentMono = Fragment_Mono({
 export const metadata: Metadata = {
   title: 'Agrilens — Leaf Disease Check',
   description:
-    'Upload or photograph a tomato, potato, or bell pepper leaf to check for 15 crop conditions with field care guidance.',
+    'Take a photo of a leaf to identify possible diseases and get care recommendations.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
@@ -43,9 +49,9 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${newsreader.variable} ${fragmentMono.variable}`}
     >
-      <body className="flex flex-col min-h-screen bg-linen text-forest-ink font-sans antialiased overflow-x-hidden selection:bg-eucalyptus selection:text-forest-ink">
+      <body className="flex flex-col min-h-screen bg-linen text-forest-ink font-sans antialiased overflow-x-hidden selection:bg-eucalyptus selection:text-forest-ink pb-[env(safe-area-inset-bottom)]">
         <Navbar />
-        <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-10 lg:py-12">
+        <main className="flex-1 max-w-[1120px] w-full mx-auto px-6 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 short:py-4">
           {children}
         </main>
         <Footer />

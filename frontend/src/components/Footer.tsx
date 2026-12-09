@@ -5,7 +5,7 @@ import { Leaf } from 'lucide-react';
 export const Footer: React.FC = () => {
   return (
     <footer className="mt-20 sm:mt-24 bg-slate-hollow text-linen border-t border-forest-ink/10">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 space-y-8">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-2 max-w-md">
             <div className="flex items-center gap-2.5">

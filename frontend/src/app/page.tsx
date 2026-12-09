@@ -76,40 +76,26 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 lg:space-y-20">
-      {/* Hero + Upload Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+    <div className="space-y-12 sm:space-y-16">
+      {/* Minimalist Hero + Upload Split */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 lg:items-center lg:py-8 short:grid-cols-2 short:gap-8 short:items-center short:py-0">
         {/* Editorial Left Column */}
-        <div className="lg:col-span-5 space-y-3.5 sm:space-y-5 lg:pt-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-leaf/[0.08] border border-mist text-olive-press field-tag">
-            <span>FIELD LEAF CHECK</span>
-            <span aria-hidden="true">→</span>
-          </div>
-
-          <h1 className="font-serif font-light text-[38px] leading-[1.02] tracking-[-0.03em] sm:text-[58px] lg:text-[72px] xl:text-[84px] text-forest-ink">
-            Check your crop from one leaf photo
+        <div className="lg:col-span-6 space-y-4 sm:space-y-5 short:space-y-3">
+          <h1 className="font-serif font-light text-[40px] leading-[1.03] tracking-[-0.03em] sm:text-[56px] lg:text-[68px] short:text-[34px] text-forest-ink">
+            Check your crop&apos;s health.
           </h1>
 
-          <p className="text-[15px] sm:text-[18px] text-sage-gray leading-[1.48] max-w-xl">
-            Upload or capture a photo of a tomato, potato, or bell pepper leaf. Agrilens names the most likely condition, shows model confidence, and outlines next-step care.
+          <p className="text-base sm:text-[18px] short:text-[15px] text-sage-gray leading-[1.48] max-w-md">
+            Take a photo of a leaf to identify possible diseases and get care recommendations.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
-            <Link
-              href="/metrics"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-olive-press border-b border-lichen hover:border-forest-ink pb-0.5 transition-colors"
-            >
-              <span>96.1% accuracy on lab test photos</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </Link>
-            <span className="field-tag text-[10px] text-sage-mist">
-              15 CLASSES · IN-MEMORY ONLY
-            </span>
-          </div>
+          <p className="field-tag text-sage-gray pt-1">
+            Tomato · Potato · Bell pepper
+          </p>
         </div>
 
-        {/* Specimen Uploader Right Column */}
-        <div ref={uploaderRef} className="lg:col-span-7 scroll-mt-24">
+        {/* Integrated Upload Right Column */}
+        <div ref={uploaderRef} className="lg:col-span-6 scroll-mt-24">
           <ImageUploader
             onImageSelected={handleImageAnalysis}
             onClear={handleClear}
@@ -138,9 +124,9 @@ export default function HomePage() {
         <section
           ref={resultRef}
           aria-label="Leaf diagnosis result"
-          className="space-y-6 pt-2 scroll-mt-24 border-t border-mist"
+          className="space-y-6 pt-4 scroll-mt-24 border-t border-mist"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4">
             <div className="space-y-1">
               <div className="field-tag text-sage-leaf">SPECIMEN DIAGNOSIS REPORT</div>
               <h2 className="text-[28px] sm:text-[34px] leading-[1.16] tracking-[-0.02em] font-normal text-forest-ink">
@@ -163,7 +149,7 @@ export default function HomePage() {
             {result.disease_info && <DiseaseDetailCard info={result.disease_info} />}
           </div>
 
-          {/* Mobile-friendly bottom action row */}
+          {/* Bottom action row */}
           <div className="specimen-panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-xs sm:text-sm text-sage-gray">
               Saved automatically to this device&apos;s check history (last 20 results, no photos stored).
@@ -188,41 +174,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* Specimen Metadata Strip */}
-      <section aria-label="System overview" className="pt-2">
-        <div className="specimen-card grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-mist overflow-hidden">
-          <div className="p-5 sm:p-6 space-y-1.5">
-            <div className="field-tag text-[10px] text-sage-gray">01 · RESPONSE</div>
-            <div className="text-base font-medium text-forest-ink">Result in ~100 ms</div>
-            <p className="text-xs text-sage-gray leading-relaxed">
-              Runs in a phone or desktop browser; photos are processed in memory and discarded.
-            </p>
-          </div>
-
-          <Link
-            href="/metrics"
-            className="p-5 sm:p-6 space-y-1.5 hover:bg-eucalyptus/35 transition-colors group"
-          >
-            <div className="field-tag text-[10px] text-sage-gray">02 · BENCHMARK</div>
-            <div className="text-base font-medium text-forest-ink flex items-center gap-1.5">
-              <span>96.1% lab test accuracy</span>
-              <ArrowRight className="w-3.5 h-3.5 text-sage-gray group-hover:translate-x-0.5 transition-transform" strokeWidth={1.5} />
-            </div>
-            <p className="text-xs text-sage-gray leading-relaxed">
-              Measured on 2,065 PlantVillage test photos. Field-photo gap explained honestly.
-            </p>
-          </Link>
-
-          <div className="p-5 sm:p-6 space-y-1.5">
-            <div className="field-tag text-[10px] text-sage-gray">03 · COVERAGE</div>
-            <div className="text-base font-medium text-forest-ink">15 leaf conditions</div>
-            <p className="text-xs text-sage-gray leading-relaxed">
-              Covers tomato, potato, and bell pepper diseases plus healthy leaf checks.
-            </p>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

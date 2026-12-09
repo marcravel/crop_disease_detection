@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Camera, Upload, Image as ImageIcon, X, AlertCircle, ArrowRight } from 'lucide-react';
+import { Camera, Upload, Image as ImageIcon, X, AlertCircle, ArrowRight, Leaf, Sun, Scan } from 'lucide-react';
 
 interface ImageUploaderProps {
   onImageSelected: (file: File) => void;
@@ -117,88 +117,58 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       />
 
       {!previewUrl ? (
-        <div className="specimen-card p-4 sm:p-6 space-y-5">
-          {/* Card header */}
-          <div className="flex items-center justify-between gap-2">
-            <span className="field-tag text-olive-press">SPECIMEN INPUT</span>
-            <span className="field-tag text-sage-gray">JPG · PNG · MAX 15 MB</span>
-          </div>
-
-          {/* Drop & capture plate */}
-          <div
-            onDragEnter={handleDrag}
-            onDragLeave={handleDrag}
-            onDragOver={handleDrag}
-            onDrop={handleDrop}
-            className={`relative rounded-[8px] border border-dashed transition-colors duration-150 p-5 sm:p-8 text-center flex flex-col items-center justify-center space-y-5 ${
-              dragActive
-                ? 'border-forest-ink bg-eucalyptus/40'
-                : 'border-lichen bg-linen hover:border-sage-gray'
-            }`}
+        <div
+          onDragEnter={handleDrag}
+          onDragLeave={handleDrag}
+          onDragOver={handleDrag}
+          onDrop={handleDrop}
+          className={`rounded-[10px] border transition-colors duration-150 p-5 sm:p-7 short:p-4 space-y-3 short:space-y-2.5 ${
+            dragActive
+              ? 'border-forest-ink bg-eucalyptus/40'
+              : 'border-mist bg-bone'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => cameraInputRef.current?.click()}
+            className="btn-primary-pill w-full text-[15px]"
           >
-            {/* Subtle botanical frame registration corners */}
-            <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-lichen" />
-            <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-lichen" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-lichen" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-lichen" />
+            <Camera className="w-[18px] h-[18px]" strokeWidth={1.6} />
+            <span>Take a photo</span>
+          </button>
 
-            <div className="w-12 h-12 rounded-full bg-bone border border-mist flex items-center justify-center">
-              <Camera className="w-5 h-5 text-olive-press" strokeWidth={1.35} />
-            </div>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="btn-ghost-pill w-full bg-linen/70 text-[15px]"
+          >
+            <Upload className="w-[18px] h-[18px]" strokeWidth={1.5} />
+            <span>Choose from gallery</span>
+          </button>
 
-            <div className="space-y-1.5 max-w-md">
-              <h2 className="text-lg sm:text-xl font-normal tracking-[-0.015em] text-forest-ink">
-                Take or upload a photo of one leaf
-              </h2>
-              <p className="text-sm text-sage-gray leading-relaxed">
-                Tomato, potato, and bell pepper leaves are detected automatically — no crop selection required.
-              </p>
-            </div>
-
-            {/* Mobile-first touch targets */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full sm:w-auto pt-1">
-              <button
-                type="button"
-                onClick={() => cameraInputRef.current?.click()}
-                className="btn-primary-pill w-full sm:w-auto text-sm sm:text-[15px]"
+          {/* Photo guide: three short tips */}
+          <ul aria-label="Photo tips" className="grid grid-cols-3 gap-2 pt-1">
+            {[
+              { icon: Leaf, label: 'One leaf' },
+              { icon: Sun, label: 'Good light' },
+              { icon: Scan, label: 'Fill the frame' },
+            ].map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="flex items-center justify-center gap-1.5 min-h-[36px] px-2 rounded-full bg-linen border border-mist text-[12px] text-olive-press whitespace-nowrap"
               >
-                <Camera className="w-4 h-4" strokeWidth={1.5} />
-                <span>Take a leaf photo</span>
-              </button>
+                <Icon className="w-3.5 h-3.5 text-sage-leaf flex-shrink-0" strokeWidth={1.5} />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
 
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="btn-ghost-pill w-full sm:w-auto text-sm sm:text-[15px]"
-              >
-                <Upload className="w-4 h-4" strokeWidth={1.5} />
-                <span>Choose from gallery</span>
-              </button>
-            </div>
-
-            <p className="hidden sm:block text-xs text-sage-mist">
-              Or drag and drop an image file anywhere inside this frame
-            </p>
-          </div>
-
-          {/* 3 concise field tips */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-linen border border-mist">
-              <span className="field-tag text-[10px] text-sage-leaf">01</span>
-              <span className="text-xs text-olive-press">One single leaf</span>
-            </div>
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-linen border border-mist">
-              <span className="field-tag text-[10px] text-sage-leaf">02</span>
-              <span className="text-xs text-olive-press">Even daylight, no glare</span>
-            </div>
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[6px] bg-linen border border-mist">
-              <span className="field-tag text-[10px] text-sage-leaf">03</span>
-              <span className="text-xs text-olive-press">Leaf fills the frame</span>
-            </div>
-          </div>
+          <p className="hidden sm:block short:hidden text-xs text-sage-gray text-center pt-1">
+            Or drag and drop a JPG or PNG image here
+          </p>
         </div>
       ) : (
-        <div className="specimen-card p-4 sm:p-6 space-y-4">
+        <div className="specimen-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <span className="field-tag text-olive-press">
               {isLoading ? 'PROCESSING SPECIMEN' : 'SPECIMEN PREVIEW'}
@@ -208,19 +178,19 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               onClick={clearSelection}
               disabled={isLoading}
               aria-label="Remove photo"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs text-sage-gray hover:text-crimson-specimen hover:bg-linen border border-transparent hover:border-mist transition-colors disabled:opacity-40"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] rounded-full text-xs text-sage-gray hover:text-crimson-specimen hover:bg-linen border border-transparent hover:border-mist transition-colors disabled:opacity-40"
             >
-              <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+              <X className="w-4 h-4" strokeWidth={1.5} />
               <span>Remove</span>
             </button>
           </div>
 
           {/* Image plate */}
-          <div className="relative rounded-[8px] overflow-hidden bg-linen border border-mist min-h-[220px] max-h-[340px] flex items-center justify-center p-2">
+          <div className="relative rounded-[8px] overflow-hidden bg-linen border border-mist min-h-[220px] max-h-[320px] flex items-center justify-center p-2">
             <img
               src={previewUrl}
               alt="Selected leaf photo"
-              className="max-h-[320px] w-auto max-w-full object-contain rounded-[4px]"
+              className="max-h-[300px] w-auto max-w-full object-contain rounded-[4px]"
             />
 
             {isLoading && (
@@ -234,15 +204,12 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                 <span className="field-tag text-forest-ink">
                   Checking leaf against 15 classes…
                 </span>
-                <span className="text-xs text-sage-gray">
-                  Running on-server ONNX inference in memory
-                </span>
               </div>
             )}
           </div>
 
           {/* File details */}
-          <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-[6px] bg-linen border border-mist text-xs">
+          <div className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-[6px] bg-linen border border-mist text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <ImageIcon className="w-3.5 h-3.5 text-sage-leaf flex-shrink-0" strokeWidth={1.5} />
               <span className="font-mono text-forest-ink truncate">
@@ -269,7 +236,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               type="button"
               onClick={handleSubmit}
               disabled={isLoading}
-              className="btn-primary-pill w-full sm:w-auto text-sm sm:text-[15px] order-1 sm:order-2"
+              className="btn-primary-pill w-full sm:w-auto text-[15px] order-1 sm:order-2"
             >
               {isLoading ? (
                 <>

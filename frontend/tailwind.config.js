@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Phone held sideways (e.g. iPhone 15 landscape, 852 x 393)
+        short: { raw: '(orientation: landscape) and (max-height: 500px)' },
+      },
       colors: {
         'forest-ink': '#0a1d08',
         'olive-press': '#2b390a',

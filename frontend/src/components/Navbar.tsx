@@ -26,9 +26,9 @@ export const Navbar: React.FC = () => {
   const statusLabel = isOnline === null ? 'Connecting' : isOnline ? 'Ready' : 'Offline';
 
   return (
-    <header className="sticky top-0 z-50 bg-linen/95 backdrop-blur-sm border-b border-mist">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="flex items-center justify-between h-16 gap-3">
+    <header className="sticky top-0 z-50 bg-linen/95 backdrop-blur-sm border-b border-mist pt-[env(safe-area-inset-top)]">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-between h-16 short:h-12 gap-3">
           {/* Brand wordmark */}
           <Link
             href="/"
@@ -88,7 +88,7 @@ export const Navbar: React.FC = () => {
         {/* Mobile navigation */}
         <nav
           aria-label="Mobile primary"
-          className="md:hidden flex items-center justify-between gap-1.5 pb-2.5 pt-1 border-t border-mist/60"
+          className="md:hidden flex items-center justify-between gap-1.5 pb-3 pt-1 border-t border-mist/60"
         >
           {navLinks.map((link) => {
             const Icon = link.icon;
@@ -97,7 +97,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex-auto min-h-[40px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap ${
+                className={`flex-auto min-h-[44px] flex items-center justify-center gap-1 px-2 py-2 min-w-0 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-forest-ink text-linen'
                     : 'bg-bone/70 text-olive-press border border-mist hover:border-lichen'
