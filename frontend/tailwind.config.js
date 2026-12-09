@@ -7,31 +7,70 @@ module.exports = {
   ],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b',
-          950: '#022c22',
-        },
-        slate: {
-          850: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
-        }
+      screens: {
+        // Phone held sideways (e.g. iPhone 15 landscape, 852 x 393)
+        short: { raw: '(orientation: landscape) and (max-height: 500px)' },
       },
-      backgroundImage: {
-        'radial-gradient': 'radial-gradient(var(--tw-gradient-stops))',
-        'glass-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+      colors: {
+        'forest-ink': '#0a1d08',
+        'olive-press': '#2b390a',
+        'sage-leaf': '#4a6d47',
+        'deep-teal': '#2b6b5e',
+        'crimson-specimen': '#991e4b',
+        'amber-pin': '#80581c',
+        linen: '#f8f9f5',
+        bone: '#eff2e8',
+        mist: '#e1e6df',
+        'slate-hollow': '#2a332a',
+        'sage-gray': '#6b7860',
+        'sage-mist': '#a5ac9f',
+        eucalyptus: '#c9d5c5',
+        lichen: '#c5ccb6',
+        blush: '#e3c9d0',
+        sand: '#ad9d80',
+        'sage-foam': '#729d92',
+        'rose-clay': '#c27c93',
+        'surface-glow': '#fdfefb',
+      },
+      fontFamily: {
+        sans: [
+          'var(--font-akkurat)',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+        serif: [
+          'var(--font-newsreader)',
+          'Newsreader',
+          'Cormorant Garamond',
+          'EB Garamond',
+          'Georgia',
+          'serif',
+        ],
+        mono: [
+          'var(--font-fragment-mono)',
+          'Fragment Mono',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
+      },
+      borderRadius: {
+        specimen: '10px',
+        pill: '20px',
+      },
+      boxShadow: {
+        subtle: 'rgb(153, 30, 75) 0px 0px 0px 1px',
+        'subtle-2': 'rgba(99, 143, 61, 0.1) 0px 0px 0px 1px',
       },
     },
   },
   plugins: [],
-}
+};

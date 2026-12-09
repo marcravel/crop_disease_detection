@@ -1,0 +1,211 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../data/site';
+---
+
+<header class="header" data-header>
+  <div class="container header__bar">
+    <a href="#top" class="header__brand" aria-label="Agrilens, back to top">
+      <Logo />
+    </a>
+
+    <nav class="header__nav" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="header__link">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a href="#demo" class="btn btn--primary btn--sm header__cta">Explore the demo</a>
+      <button
+        type="button"
+        class="header__toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+        <span class="header__burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden data-menu>
+    <nav class="container" aria-label="Main (mobile)">
+      <ul role="list" class="mobile-menu__list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="mobile-menu__link">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <a href="#demo" class="btn btn--primary mobile-menu__cta">Explore the demo</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-linen) 92%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms var(--ease);
+  }
+  .header.is-scrolled,
+  .header.is-open {
+    border-bottom-color: var(--color-mist);
+  }
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--header-h);
+  }
+  .header__brand {
+    text-decoration: none;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .header__nav ul {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+  }
+  .header__link {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 450;
+    color: var(--color-sage-gray);
+    text-decoration: none;
+    transition:
+      color 150ms var(--ease),
+      background-color 150ms var(--ease);
+  }
+  .header__link:hover {
+    color: var(--color-forest-ink);
+    background: var(--color-bone);
+  }
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-mist);
+    border-radius: var(--radius-pill);
+    background: var(--color-bone);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+  .header__burger {
+    display: grid;
+    gap: 5px;
+    width: 16px;
+  }
+  .header__burger span {
+    display: block;
+    height: 1.5px;
+    background: var(--color-forest-ink);
+    border-radius: 2px;
+    transition: transform 200ms var(--ease);
+  }
+  .header__toggle[aria-expanded='true'] .header__burger span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .header__toggle[aria-expanded='true'] .header__burger span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--color-mist);
+    background: var(--color-linen);
+    padding-block: 12px 24px;
+  }
+  .mobile-menu__list {
+    margin: 0 0 16px;
+  }
+  .mobile-menu__link {
+    display: block;
+    padding: 14px 4px;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-mist);
+  }
+  .mobile-menu__cta {
+    width: 100%;
+  }
+
+  @media (max-width: 920px) {
+    .header__nav {
+      display: none;
+    }
+    .header__toggle {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 420px) {
+    .header__cta {
+      display: none;
+    }
+  }
+  @media (min-width: 921px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  if (header && toggle && menu && label) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close menu' : 'Open menu';
+      menu.hidden = !open;
+      header.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 921px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

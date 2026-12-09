@@ -1,0 +1,80 @@
+---
+// Simple drawn leaf used as a replaceable placeholder in the demo.
+// It is an illustration of typical symptom patterns, not a photo and not model input.
+import type { LeafPattern } from '../data/samples';
+
+interface Props {
+  pattern: LeafPattern;
+  /** Makes the SVG's internal id unique when the same pattern appears twice on the page. */
+  idSuffix?: string;
+}
+const { pattern, idSuffix = 'a' } = Astro.props;
+const uid = `leaf-${pattern}-${idSuffix}`;
+---
+
+<svg viewBox="0 0 240 280" fill="none" aria-hidden="true" focusable="false" class="leaf">
+  <defs>
+    <clipPath id={`${uid}-clip`}>
+      <path d="M120 18C178 52 214 112 196 176C182 226 146 252 120 262C94 252 58 226 44 176C26 112 62 52 120 18Z"></path>
+    </clipPath>
+  </defs>
+
+  <!-- stem -->
+  <path d="M120 262V274" stroke="#2b390a" stroke-width="3" stroke-linecap="round"></path>
+
+  <!-- leaf body -->
+  <path
+    d="M120 18C178 52 214 112 196 176C182 226 146 252 120 262C94 252 58 226 44 176C26 112 62 52 120 18Z"
+    fill={pattern === 'healthy' ? '#5f8a52' : '#6a8f57'}
+    stroke="#2b390a"
+    stroke-width="1.5"></path>
+
+  <g clip-path={`url(#${uid}-clip)`}>
+    {pattern === 'late-blight' && (
+      <g>
+        <path d="M150 34C186 58 212 104 206 146C190 150 172 132 166 112C158 88 140 74 150 34Z" fill="#3b2f1f" opacity="0.88"></path>
+        <path d="M196 170C192 200 172 230 150 244C146 226 160 204 176 190C184 182 190 174 196 170Z" fill="#2f2a1c" opacity="0.85"></path>
+        <path d="M44 150C52 178 70 200 88 214C94 200 84 180 70 168C60 160 52 154 44 150Z" fill="#3b2f1f" opacity="0.75"></path>
+        <path d="M150 34C176 52 196 80 204 112" stroke="#c9d5c5" stroke-width="6" opacity="0.18" stroke-linecap="round"></path>
+      </g>
+    )}
+
+    {pattern === 'early-blight' && (
+      <g>
+        {[
+          [92, 112, 13], [150, 146, 15], [104, 196, 11], [142, 90, 9], [78, 164, 8],
+        ].map(([cx, cy, r]) => (
+          <g>
+            <circle cx={cx} cy={cy} r={r + 7} fill="#c9b458" opacity="0.55"></circle>
+            <circle cx={cx} cy={cy} r={r} fill="#5a4026"></circle>
+            <circle cx={cx} cy={cy} r={r * 0.66} stroke="#2e2014" stroke-width="1.2"></circle>
+            <circle cx={cx} cy={cy} r={r * 0.33} stroke="#2e2014" stroke-width="1.2"></circle>
+          </g>
+        ))}
+      </g>
+    )}
+
+    {pattern === 'leaf-mold' && (
+      <g>
+        {[
+          [96, 96, 18, 13], [146, 120, 22, 15], [86, 168, 16, 12], [140, 190, 19, 13], [118, 64, 12, 9], [170, 164, 12, 9],
+        ].map(([cx, cy, rx, ry]) => (
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#d8cf7a" opacity="0.78"></ellipse>
+        ))}
+      </g>
+    )}
+  </g>
+
+  <!-- veins -->
+  <g stroke="#e8eedc" stroke-linecap="round" opacity={pattern === 'healthy' ? 0.8 : 0.6}>
+    <path d="M120 30V258" stroke-width="2"></path>
+    <path d="M120 80L84 58M120 80L156 58M120 120L72 92M120 120L168 92M120 160L66 136M120 160L174 136M120 200L74 182M120 200L166 182M120 236L94 224M120 236L146 224" stroke-width="1.2"></path>
+  </g>
+</svg>
+
+<style>
+  .leaf {
+    width: 100%;
+    height: 100%;
+  }
+</style>

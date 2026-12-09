@@ -1,0 +1,134 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+
+const buildYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo inverse />
+        <p>{site.tagline}</p>
+        <p class="footer__fine">
+          Agrilens gives an indication, not a definitive diagnosis. Always confirm with a
+          qualified advisor before treating crops.
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <span class="footer__head">Explore</span>
+        <ul role="list">
+          {nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+          <li><a href="#demo">Demo</a></li>
+        </ul>
+      </nav>
+
+      {site.socials.length > 0 && (
+        <div>
+          <span class="footer__head">Follow</span>
+          <ul role="list">
+            {site.socials.map((s) => (
+              <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {site.contactEmail && (
+        <div>
+          <span class="footer__head">Contact</span>
+          <ul role="list">
+            <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+          </ul>
+        </div>
+      )}
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span data-year>{buildYear}</span> Agrilens</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-slate-hollow);
+    color: var(--color-linen);
+    padding-block: clamp(56px, 8vw, 88px) 28px;
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(140px, 1fr));
+    gap: 40px;
+    padding-bottom: 48px;
+  }
+  .footer__brand {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    max-width: 380px;
+  }
+  .footer__brand p {
+    color: color-mix(in srgb, var(--color-linen) 82%, transparent);
+    font-size: 15px;
+  }
+  .footer__brand .footer__fine {
+    font-size: 13px;
+    color: var(--color-sage-mist);
+  }
+  .footer__head {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-sage-mist);
+  }
+  .footer ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+  .footer a {
+    color: var(--color-linen);
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.88;
+    transition: opacity 150ms var(--ease);
+  }
+  .footer a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer :focus-visible {
+    outline-color: var(--color-eucalyptus);
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--color-linen) 16%, transparent);
+    font-size: 13px;
+    color: var(--color-sage-mist);
+  }
+  @media (max-width: 640px) {
+    .footer__top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  // Keep the copyright year current even if the site is not rebuilt.
+  const el = document.querySelector('[data-year]');
+  if (el) el.textContent = String(new Date().getFullYear());
+</script>

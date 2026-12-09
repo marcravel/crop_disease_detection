@@ -1,0 +1,148 @@
+---
+const problems = [
+  {
+    title: 'Disease costs harvest',
+    body: 'Fungal and blight diseases damage leaves and reduce yield. In humid weather, late blight can spread through a potato field within days.',
+  },
+  {
+    title: 'Early signs are easy to miss',
+    body: 'First symptoms are small spots or pale patches. They are easy to overlook, or to confuse with nutrient stress or sun damage.',
+  },
+  {
+    title: 'Expert help takes time',
+    body: 'An agronomist visit or a lab test is the reliable route, but it is not always available on the day a grower notices something wrong.',
+  },
+];
+
+const solution = [
+  'Photograph one leaf with your phone, in the browser',
+  'See the most likely disease and how confident the check is',
+  'Read plain-language symptoms and prevention steps',
+  'Decide faster whether to call your advisor',
+];
+---
+
+<section class="section" id="product" aria-labelledby="product-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="tag">Product · the problem</span>
+      <h2 id="product-title" class="h2">Crop disease moves fast. Getting a first answer shouldn't be slow.</h2>
+      <p class="lead">
+        For potato and tomato growers, timing matters. The sooner a problem is
+        recognized, the more options there are to contain it.
+      </p>
+    </div>
+
+    <div class="problems" role="list">
+      {problems.map((p, i) => (
+        <article class="problem" role="listitem" data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+          <span class="tag problem__num">0{i + 1}</span>
+          <h3 class="h3">{p.title}</h3>
+          <p class="muted">{p.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="solution card" data-reveal>
+      <div class="solution__intro">
+        <span class="tag">The solution</span>
+        <h3 class="solution__title">Agrilens gives growers a first opinion from a single photo.</h3>
+        <p class="muted">
+          An image-analysis model compares the leaf with the diseases it has learned
+          and suggests what it might be. It is a decision aid, built to help growers
+          act early. It does not replace an agronomist.
+        </p>
+      </div>
+      <ul class="solution__list" role="list">
+        {solution.map((item) => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problems {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--color-forest-ink);
+    margin-bottom: clamp(40px, 6vw, 64px);
+  }
+  .problem {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 24px 28px 8px 0;
+  }
+  .problem + .problem {
+    padding-left: 28px;
+    border-left: 1px solid var(--color-mist);
+  }
+  .problem__num {
+    color: var(--color-sage-gray);
+  }
+
+  .solution {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 5vw, 64px);
+    padding: clamp(24px, 4vw, 48px);
+  }
+  .solution__intro {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .solution__title {
+    font-size: clamp(24px, 2.8vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .solution__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    align-content: center;
+  }
+  .solution__list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-mist);
+    color: var(--color-olive-press);
+  }
+  .solution__list li:first-child {
+    border-top: 1px solid var(--color-mist);
+  }
+  .solution__list svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-sage-leaf);
+  }
+
+  @media (max-width: 860px) {
+    .problems {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .problem,
+    .problem + .problem {
+      padding: 22px 0;
+      border-left: 0;
+    }
+    .problem + .problem {
+      border-top: 1px solid var(--color-mist);
+    }
+    .solution {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

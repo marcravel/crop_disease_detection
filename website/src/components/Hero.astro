@@ -1,0 +1,146 @@
+---
+import PhoneMockup from './PhoneMockup.astro';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="tag tag--pill" data-reveal>
+        <span class="tag__dot" aria-hidden="true"></span>
+        Early-stage prototype · Latvia
+      </span>
+
+      <h1 id="hero-title" class="hero__title" data-reveal style="--reveal-delay: 60ms">
+        Protect your crops. <em>Minimize your losses.</em>
+      </h1>
+
+      <p class="lead hero__lead" data-reveal style="--reveal-delay: 120ms">
+        Agrilens uses AI-powered image analysis to help growers check a leaf for
+        possible disease. Take one photo in your phone's browser, with nothing to
+        install, and get a first indication of what may be wrong, with practical
+        next steps.
+      </p>
+
+      <div class="hero__actions" data-reveal style="--reveal-delay: 180ms">
+        <a href="#demo" class="btn btn--primary">
+          Explore the demo <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#how-it-works" class="btn btn--ghost">How it works</a>
+      </div>
+
+      <ul class="hero__facts" role="list" data-reveal style="--reveal-delay: 240ms">
+        <li><span class="tag">01</span> A check from one photo</li>
+        <li><span class="tag">02</span> Runs in the browser</li>
+        <li><span class="tag">03</span> Built for Latvian growers first</li>
+      </ul>
+    </div>
+
+    <figure class="hero__visual" data-reveal style="--reveal-delay: 120ms">
+      <div class="hero__sheet">
+        <span class="tag hero__sheet-label hero__sheet-label--tl">Fig. 01</span>
+        <span class="tag hero__sheet-label hero__sheet-label--tr">Leaf check</span>
+        <PhoneMockup />
+      </div>
+      <figcaption class="hero__caption">
+        The Agrilens prototype's start screen, recreated for this page.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(40px, 7vw, 96px) var(--section-gap);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+  .hero__copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .hero__title {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(46px, 7.4vw, 100px);
+    line-height: 0.98;
+    letter-spacing: -0.034em;
+    color: var(--color-forest-ink);
+    text-wrap: balance;
+  }
+  .hero__title em {
+    font-style: italic;
+    color: var(--color-sage-leaf);
+  }
+  .hero__lead {
+    max-width: 560px;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 8px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-mist);
+    font-size: 14px;
+    color: var(--color-olive-press);
+    width: 100%;
+  }
+  .hero__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero__facts .tag {
+    color: var(--color-sage-gray);
+  }
+
+  .hero__visual {
+    display: grid;
+    gap: 12px;
+  }
+  .hero__sheet {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(40px, 5vw, 56px) 20px;
+    background: var(--color-bone);
+    border: 1px solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background-image:
+      linear-gradient(var(--color-mist) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-mist) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+  .hero__sheet-label {
+    position: absolute;
+    top: 14px;
+    color: var(--color-sage-gray);
+    background: var(--color-bone);
+    padding: 2px 4px;
+  }
+  .hero__sheet-label--tl { left: 14px; }
+  .hero__sheet-label--tr { right: 14px; }
+  .hero__caption {
+    font-size: 13px;
+    color: var(--color-sage-gray);
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+</style>
