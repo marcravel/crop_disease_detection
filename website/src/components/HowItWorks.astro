@@ -1,0 +1,269 @@
+---
+// Three steps, each with a small HTML/CSS sketch of the interface.
+// Step 3 deliberately shows a blank result template, not a real or invented prediction.
+---
+
+<section class="section" id="how-it-works" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="tag">How it works</span>
+      <h2 id="how-title" class="h2">Three steps. One leaf. Nothing to install.</h2>
+      <p class="lead">No app store and no account. Agrilens opens in the browser your phone already has.</p>
+    </div>
+
+    <ol class="steps" role="list">
+      <li class="step" data-reveal>
+        <div class="step__visual card" aria-hidden="true">
+          <div class="viewfinder">
+            <span class="viewfinder__corner viewfinder__corner--tl"></span>
+            <span class="viewfinder__corner viewfinder__corner--tr"></span>
+            <span class="viewfinder__corner viewfinder__corner--bl"></span>
+            <span class="viewfinder__corner viewfinder__corner--br"></span>
+            <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+              <path d="M60 14C88 30 98 64 60 106C22 64 32 30 60 14Z" stroke="#4a6d47" stroke-width="1.4"></path>
+              <path d="M60 22V100M60 46l-14-10M60 46l14-10M60 64l-18-12M60 64l18-12M60 82l-14-10M60 82l14-10" stroke="#4a6d47" stroke-width="1" stroke-linecap="round" opacity="0.7"></path>
+            </svg>
+          </div>
+          <div class="chips"><span>One leaf</span><span>Good light</span><span>Fill the frame</span></div>
+        </div>
+        <span class="tag step__num">Step 01</span>
+        <h3 class="h3">Capture</h3>
+        <p class="muted">Take a clear photo of one affected leaf, in daylight, filling the frame.</p>
+      </li>
+
+      <li class="step" data-reveal style="--reveal-delay: 80ms">
+        <div class="step__visual card" aria-hidden="true">
+          <div class="upload">
+            <div class="upload__thumb">
+              <svg viewBox="0 0 120 120" width="44" height="44" fill="none">
+                <path d="M60 14C88 30 98 64 60 106C22 64 32 30 60 14Z" fill="#c9d5c5" stroke="#4a6d47" stroke-width="2"></path>
+              </svg>
+            </div>
+            <div class="upload__meta">
+              <span class="upload__name">leaf_photo.jpg</span>
+              <span class="upload__bar"><i></i></span>
+              <span class="upload__label">Checking the leaf…</span>
+            </div>
+          </div>
+          <span class="mini-btn">Analyze leaf</span>
+        </div>
+        <span class="tag step__num">Step 02</span>
+        <h3 class="h3">Upload</h3>
+        <p class="muted">
+          Send the photo to Agrilens for analysis. In the current prototype, photos are
+          processed in memory and never saved.
+        </p>
+      </li>
+
+      <li class="step" data-reveal style="--reveal-delay: 160ms">
+        <div class="step__visual card" aria-hidden="true">
+          <div class="result">
+            <span class="result__tag">Possible diagnosis</span>
+            <span class="result__line result__line--lg"></span>
+            <span class="result__row"><span>Confidence</span><span class="result__meter"></span></span>
+            <span class="result__row"><span>Next steps</span><span class="result__line"></span></span>
+            <span class="result__line result__line--sm"></span>
+          </div>
+        </div>
+        <span class="tag step__num">Step 03</span>
+        <h3 class="h3">Receive</h3>
+        <p class="muted">
+          Get a potential diagnosis with a confidence level, typical symptoms and
+          practical prevention steps to discuss with your advisor.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 32px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .step__num {
+    margin-top: 14px;
+    color: var(--color-sage-gray);
+  }
+  .step__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 14px;
+    aspect-ratio: 4 / 3;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  /* Step 1: viewfinder */
+  .viewfinder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+  }
+  .viewfinder__corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--color-forest-ink);
+    border-style: solid;
+    border-width: 0;
+  }
+  .viewfinder__corner--tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+  .viewfinder__corner--tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+  .viewfinder__corner--bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+  .viewfinder__corner--br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+  .chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .chips span {
+    padding: 4px 10px;
+    border: 1px solid var(--color-mist);
+    border-radius: 999px;
+    background: var(--color-linen);
+    font-size: 11px;
+    color: var(--color-olive-press);
+  }
+
+  /* Step 2: upload */
+  .upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 250px);
+    padding: 12px;
+    border: 1px solid var(--color-mist);
+    border-radius: 10px;
+    background: var(--color-surface-glow);
+  }
+  .upload__thumb {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--color-bone);
+  }
+  .upload__meta {
+    display: grid;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+  .upload__name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    color: var(--color-olive-press);
+  }
+  .upload__bar {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--color-mist);
+    overflow: hidden;
+  }
+  .upload__bar i {
+    display: block;
+    height: 100%;
+    width: 64%;
+    background: var(--color-sage-leaf);
+    border-radius: 4px;
+    animation: load 2.6s var(--ease) infinite;
+  }
+  @keyframes load {
+    0% { width: 12%; }
+    70% { width: 88%; }
+    100% { width: 88%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .upload__bar i { animation: none; }
+  }
+  .upload__label {
+    font-size: 11px;
+    color: var(--color-sage-gray);
+  }
+  .mini-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--color-forest-ink);
+    color: var(--color-linen);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Step 3: blank result template */
+  .result {
+    display: grid;
+    gap: 10px;
+    width: min(100%, 250px);
+    padding: 16px;
+    border: 1px solid var(--color-mist);
+    border-radius: 10px;
+    background: var(--color-surface-glow);
+  }
+  .result__tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-sage-leaf);
+  }
+  .result__line {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--color-mist);
+    flex: 1;
+  }
+  .result__line--lg {
+    height: 14px;
+    width: 70%;
+    background: var(--color-eucalyptus);
+  }
+  .result__line--sm {
+    width: 55%;
+  }
+  .result__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: var(--color-sage-gray);
+  }
+  .result__row > span:first-child {
+    width: 64px;
+    flex-shrink: 0;
+  }
+  .result__meter {
+    flex: 1;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--color-mist);
+    overflow: hidden;
+  }
+
+  @media (max-width: 860px) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+    .step__visual {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

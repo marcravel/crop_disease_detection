@@ -1,0 +1,498 @@
+---
+// STATIC, ILLUSTRATIVE demo. It is not connected to the Agrilens model or any server.
+// Every result shown here is hand-written sample data from src/data/samples.ts.
+import LeafIllustration from './LeafIllustration.astro';
+import { samples } from '../data/samples';
+import { site } from '../data/site';
+---
+
+<section class="section demo" id="demo" aria-labelledby="demo-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="tag">Product demo</span>
+      <h2 id="demo-title" class="h2">See what a leaf check looks like.</h2>
+      <p class="lead">
+        Pick a sample leaf to see how Agrilens presents a result: the likely problem,
+        how sure it is, and what to do next.
+      </p>
+    </div>
+
+    <div class="notice" role="note" data-reveal>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M12 11v5.5M12 7.6v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <div>
+        <p class="notice__title">Illustrative demonstration — not a live diagnosis.</p>
+        <p class="notice__body">
+          These results are hand-written examples, shown on drawn sample leaves. No photo is
+          analyzed, nothing is sent to a server, and the confidence values are not outputs of
+          the Agrilens model.
+        </p>
+      </div>
+    </div>
+
+    <div class="demo__grid" data-reveal>
+      <div class="demo__tabs" role="tablist" aria-label="Sample leaves" aria-orientation="vertical" data-tablist>
+        {samples.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${s.id}`}
+            aria-controls={`panel-${s.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="demo__tab"
+            data-tab
+          >
+            <span class="demo__tab-thumb" aria-hidden="true">
+              {s.image ? <img src={s.image} alt="" width="48" height="56" loading="lazy" /> : <LeafIllustration pattern={s.pattern} idSuffix="thumb" />}
+            </span>
+            <span class="demo__tab-text">
+              <span class="demo__tab-crop">{s.crop}</span>
+              <span class="tag demo__tab-label">{s.label}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="demo__panels">
+        {samples.map((s, i) => (
+          <div
+            role="tabpanel"
+            id={`panel-${s.id}`}
+            aria-labelledby={`tab-${s.id}`}
+            class="demo__panel"
+            hidden={i !== 0}
+            tabindex="0"
+            data-panel
+          >
+            <figure class="specimen">
+              <span class="tag specimen__label">{s.crop} · {s.label} · illustration</span>
+              <div class="specimen__img">
+                {s.image ? (
+                  <img src={s.image} alt={s.imageAlt} loading="lazy" />
+                ) : (
+                  <>
+                    <LeafIllustration pattern={s.pattern} idSuffix="panel" />
+                    <span class="visually-hidden">{s.imageAlt}</span>
+                  </>
+                )}
+              </div>
+              <figcaption class="specimen__caption">Placeholder drawing of typical symptoms</figcaption>
+            </figure>
+
+            <article class="result panel" aria-label={`Illustrative result for ${s.crop}, ${s.label}`}>
+              <div class="result__top">
+                <span class="result__badge">Illustrative result</span>
+                <span class="tag">{s.crop}</span>
+              </div>
+
+              <div class="result__head">
+                <span class:list={['result__status', s.healthy ? 'is-healthy' : 'is-disease']}>
+                  {s.healthy ? 'Looks healthy' : 'Possible disease'}
+                </span>
+                <h3 class="result__name">{s.diagnosis}</h3>
+                <p class="muted small">{s.summary}</p>
+              </div>
+
+              <div class="confidence">
+                <div class="confidence__row">
+                  <span class="tag">Sample confidence</span>
+                  <span class="confidence__value">{s.sampleConfidence}%</span>
+                </div>
+                <div class="confidence__bar" aria-hidden="true">
+                  <i style={`width: ${s.sampleConfidence}%`}></i>
+                </div>
+                <p class="confidence__note">Example value for illustration, not a model output.</p>
+              </div>
+
+              <div class="result__lists">
+                <div>
+                  <h4 class="tag">What to look for</h4>
+                  <ul role="list">{s.lookFor.map((x) => <li>{x}</li>)}</ul>
+                </div>
+                <div>
+                  <h4 class="tag">Possible next steps</h4>
+                  <ul role="list">{s.nextSteps.map((x) => <li>{x}</li>)}</ul>
+                </div>
+              </div>
+
+              <p class="result__foot">
+                Advice only. Confirm with an agronomist or your local plant protection advisor
+                before any treatment.
+              </p>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <p class="demo__after muted small" data-reveal>
+      {site.appUrl ? (
+        <>
+          Want to try it with your own photo?{' '}
+          <a href={site.appUrl} rel="noopener">Open the working prototype</a>.
+        </>
+      ) : (
+        <>A public link to the working prototype will be added here once it is deployed.</>
+      )}
+    </p>
+  </div>
+</section>
+
+<style>
+  .demo {
+    background: var(--color-bone);
+  }
+  .notice {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border: 1px solid color-mix(in srgb, var(--color-amber-pin) 45%, var(--color-mist));
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--color-amber-pin) 8%, var(--color-linen));
+    color: var(--color-amber-pin);
+  }
+  .notice svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .notice__title {
+    font-weight: 600;
+    color: #5c3f12;
+  }
+  .notice__body {
+    margin-top: 2px;
+    font-size: 14px;
+    color: #5c4a2c;
+  }
+
+  .demo__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .demo__tabs {
+    display: grid;
+    gap: 8px;
+  }
+  .demo__tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px 10px 10px;
+    text-align: left;
+    border: 1px solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: var(--color-linen);
+    cursor: pointer;
+    transition:
+      border-color 150ms var(--ease),
+      background-color 150ms var(--ease);
+  }
+  .demo__tab:hover {
+    border-color: var(--color-lichen);
+  }
+  .demo__tab[aria-selected='true'] {
+    border-color: var(--color-forest-ink);
+    background: var(--color-surface-glow);
+  }
+  .demo__tab-thumb {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 56px;
+    padding: 4px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--color-bone);
+  }
+  .demo__tab-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .demo__tab-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .demo__tab-crop {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .demo__tab-label {
+    color: var(--color-sage-gray);
+    font-size: 10px;
+  }
+
+  .demo__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 20px;
+    animation: fade 320ms var(--ease);
+  }
+  .demo__panel[hidden] {
+    display: none;
+  }
+  .demo__panel:focus-visible {
+    outline-offset: 6px;
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo__panel { animation: none; }
+  }
+
+  .specimen {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: var(--color-linen);
+  }
+  .specimen__label {
+    color: var(--color-sage-gray);
+    font-size: 10px;
+  }
+  .specimen__img {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    padding: 12px 24px;
+  }
+  .specimen__img :global(svg),
+  .specimen__img img {
+    max-height: 300px;
+    width: 100%;
+    object-fit: contain;
+  }
+  .specimen__caption {
+    font-size: 12px;
+    color: var(--color-sage-gray);
+    text-align: center;
+  }
+
+  .result {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    padding: clamp(20px, 3vw, 28px);
+  }
+  .result__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .result__badge {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--color-amber-pin);
+    color: var(--color-amber-pin);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .result__head {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+  .result__status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .result__status.is-disease {
+    color: var(--color-crimson-specimen);
+  }
+  .result__status.is-healthy {
+    color: var(--color-sage-leaf);
+  }
+  .result__name {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(34px, 4vw, 46px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .confidence {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-mist);
+    border-radius: 8px;
+    background: var(--color-linen);
+  }
+  .confidence__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .confidence__row .tag {
+    color: var(--color-sage-gray);
+  }
+  .confidence__value {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .confidence__bar {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--color-mist);
+    overflow: hidden;
+  }
+  .confidence__bar i {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-sage-leaf) 0 6px,
+      color-mix(in srgb, var(--color-sage-leaf) 70%, var(--color-linen)) 6px 9px
+    );
+  }
+  .confidence__note {
+    font-size: 12px;
+    color: var(--color-sage-gray);
+  }
+
+  .result__lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .result__lists > div {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .result__lists h4 {
+    color: var(--color-sage-gray);
+    font-weight: 400;
+  }
+  .result__lists ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-olive-press);
+  }
+  .result__lists li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .result__lists li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 7px;
+    border-top: 1px solid var(--color-sage-leaf);
+  }
+  .result__foot {
+    padding-top: 14px;
+    border-top: 1px solid var(--color-mist);
+    font-size: 12.5px;
+    color: var(--color-sage-gray);
+  }
+
+  .demo__after {
+    margin-top: 24px;
+  }
+  .demo__after a {
+    color: var(--color-forest-ink);
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1040px) {
+    .demo__panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .specimen__img {
+      min-height: 200px;
+    }
+    .specimen__img :global(svg) {
+      max-height: 220px;
+    }
+  }
+  @media (max-width: 820px) {
+    .demo__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .demo__tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .result__lists {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .demo__tab {
+      padding: 8px 10px 8px 8px;
+      gap: 8px;
+    }
+    .demo__tab-thumb {
+      width: 36px;
+      height: 44px;
+    }
+    .demo__tab-crop {
+      font-size: 13.5px;
+    }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-tablist]');
+  if (list) {
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+    const select = (index: number, focus = true) => {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !selected;
+      });
+      if (focus) tabs[index]?.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = {
+          ArrowDown: (i + 1) % tabs.length,
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowUp: (i - 1 + tabs.length) % tabs.length,
+          ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (event.key in keys) {
+          event.preventDefault();
+          select(keys[event.key]!);
+        }
+      });
+    });
+  }
+</script>

@@ -1,0 +1,305 @@
+---
+// Accuracy figures come only from results/*.json in this repository:
+//   results/plantvillage_metrics.json        -> 96.13% accuracy, 2,065 test images
+//   results/plantdoc_baseline_metrics.json   -> 26.47% accuracy, 102 field images
+// Do not add other figures here without a results file to back them.
+const crops = [
+  {
+    name: 'Potato',
+    setting: 'Open field',
+    body: 'A field crop where blight needs fast attention, especially in wet seasons.',
+    prototype: ['Late blight', 'Early blight', 'Healthy leaf'],
+  },
+  {
+    name: 'Greenhouse tomato',
+    setting: 'Protected cultivation',
+    body: 'Warm, humid greenhouses favor fungal leaf diseases such as leaf mold.',
+    prototype: ['Leaf mold', 'Early & late blight', 'Septoria leaf spot', '+ 5 more, and healthy'],
+  },
+];
+---
+
+<section class="section" id="focus" aria-labelledby="focus-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="tag">Our focus</span>
+      <h2 id="focus-title" class="h2">Two crops, one country, done properly first.</h2>
+      <p class="lead">
+        Agrilens does not try to diagnose every crop. The first version is built around
+        potato and greenhouse tomato, for growers in Latvia.
+      </p>
+    </div>
+
+    <div class="crops">
+      {crops.map((crop, i) => (
+        <article class="crop card" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+          <div class="crop__head">
+            <h3 class="crop__name">{crop.name}</h3>
+            <span class="tag tag--pill">{crop.setting}</span>
+          </div>
+          <p class="muted">{crop.body}</p>
+          <div class="crop__classes">
+            <span class="tag crop__label">Recognized by the prototype</span>
+            <ul role="list">
+              {crop.prototype.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="market" data-reveal>
+      <div class="market__col">
+        <span class="tag">Market</span>
+        <h3 class="h3">Latvia first, then the Baltics.</h3>
+        <p class="muted">
+          We start with Latvian growers so we can learn from real fields and greenhouses.
+          Lithuania and Estonia are possible next markets, once the product works well at home.
+        </p>
+      </div>
+      <ol class="timeline" role="list">
+        <li class="timeline__item timeline__item--now">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <span class="tag">Now</span>
+          <strong>Latvia</strong>
+          <span class="muted small">Initial market and pilot focus</span>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <span class="tag">Planned</span>
+          <strong>Lithuania · Estonia</strong>
+          <span class="muted small">Potential expansion, not yet started</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="status panel" data-reveal>
+      <div class="status__intro">
+        <span class="tag">Where the prototype stands today</span>
+        <h3 class="h3">Honest numbers, measured on our own model.</h3>
+        <p class="muted small">
+          The current prototype was trained on public lab-style leaf photos. It scores
+          well on photos like those, and much lower on real field photos. Closing that
+          gap is our next milestone.
+        </p>
+      </div>
+      <dl class="stats">
+        <div class="stat">
+          <dt class="tag">Lab-style test photos</dt>
+          <dd class="stat__value">96.1%</dd>
+          <dd class="muted small">accuracy on 2,065 held-out images (PlantVillage). Macro F1 94.0%.</dd>
+        </div>
+        <div class="stat">
+          <dt class="tag">Real field photos</dt>
+          <dd class="stat__value stat__value--low">26.5%</dd>
+          <dd class="muted small">accuracy on 102 field images (PlantDoc). This is what we are working to improve.</dd>
+        </div>
+      </dl>
+      <div class="scope">
+        <div>
+          <span class="tag">Today</span>
+          <ul role="list">
+            <li>Working browser prototype</li>
+            <li>15 leaf classes from lab-style photos: potato, tomato and bell pepper</li>
+            <li>English interface</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag">Next</span>
+          <ul role="list">
+            <li>Better accuracy on real field and greenhouse photos</li>
+            <li>A clear "not sure, retake the photo" answer for unclear images</li>
+            <li>Pilots with Latvian growers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .crops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 24px);
+    margin-bottom: clamp(48px, 7vw, 80px);
+  }
+  .crop {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    padding: clamp(22px, 3vw, 32px);
+  }
+  .crop__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .crop__name {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .crop__classes {
+    display: grid;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-mist);
+  }
+  .crop__label {
+    color: var(--color-sage-gray);
+  }
+  .crop__classes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+  }
+  .crop__classes li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-linen);
+    border: 1px solid var(--color-mist);
+    font-size: 13px;
+    color: var(--color-olive-press);
+  }
+
+  .market {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+    margin-bottom: clamp(48px, 7vw, 80px);
+  }
+  .market__col {
+    display: grid;
+    gap: 12px;
+  }
+  .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 0;
+    border-top: 1px dashed var(--color-lichen);
+  }
+  .timeline__item {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding-top: 26px;
+    padding-right: 16px;
+  }
+  .timeline__item strong {
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .timeline__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid var(--color-sage-leaf);
+    background: var(--color-linen);
+  }
+  .timeline__item--now .timeline__dot {
+    background: var(--color-sage-leaf);
+  }
+
+  .status {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(22px, 4vw, 44px);
+  }
+  .status__intro {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-forest-ink);
+  }
+  .stat dt {
+    color: var(--color-sage-gray);
+  }
+  .stat__value {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(44px, 5vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat__value--low {
+    color: var(--color-amber-pin);
+  }
+  .scope {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-mist);
+  }
+  .scope > div {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .scope ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-olive-press);
+  }
+  .scope li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .scope li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    border-top: 1px solid var(--color-sage-leaf);
+  }
+
+  @media (max-width: 860px) {
+    .crops,
+    .market,
+    .status,
+    .scope {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

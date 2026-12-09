@@ -1,0 +1,151 @@
+---
+import { site } from '../data/site';
+
+const principles = [
+  {
+    title: 'Honest about uncertainty',
+    body: 'We publish how the prototype performs, including where it is weak. A grower should know when to trust a result and when to ask an expert.',
+  },
+  {
+    title: 'Private by default',
+    body: 'In the current prototype, photos are analyzed in memory and never stored. Recent results stay on the grower’s own phone.',
+  },
+  {
+    title: 'Advice, not prescriptions',
+    body: 'Agrilens points to likely causes and prevention steps. Chemical treatment decisions stay with qualified advisors and local rules.',
+  },
+];
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__main">
+      <div class="section-head" data-reveal>
+        <span class="tag">About Agrilens</span>
+        <h2 id="about-title" class="h2">Practical plant health tools, built close to the field.</h2>
+      </div>
+
+      <div class="about__text" data-reveal>
+        <p>
+          Agrilens is an early-stage agricultural technology project. It started from a simple
+          observation: almost every grower carries a phone with a good camera, but quick,
+          reliable help with a sick-looking plant is still hard to get.
+        </p>
+        <p>
+          Our aim is to give growers a fast first opinion, so they can act earlier, waste less
+          and know when to call an expert. We want the tool to be simple enough to use in the
+          middle of a field or a greenhouse row.
+        </p>
+        <p>
+          We are taking a <strong>Latvia-first</strong> approach: start with a few crops, work
+          closely with local growers and cooperatives, and improve the model on real local
+          photos. Over the longer term, we hope to serve growers across the <strong>Baltic
+          states</strong>, starting with Lithuania and Estonia.
+        </p>
+      </div>
+    </div>
+
+    <ul class="principles" role="list">
+      {principles.map((p, i) => (
+        <li class="principle" data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+          <span class="tag principle__num">0{i + 1}</span>
+          <div>
+            <h3 class="principle__title">{p.title}</h3>
+            <p class="muted small">{p.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="team" data-reveal>
+      <span class="tag">Team</span>
+      {site.team.length > 0 ? (
+        <ul role="list" class="team__list">
+          {site.team.map((m) => (
+            <li class="card team__member">
+              <strong>{m.name}</strong>
+              <span class="muted small">{m.role}</span>
+              {m.note && <span class="muted small">{m.note}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="team__empty muted small">Team profiles will be added here soon.</p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(32px, 6vw, 88px);
+  }
+  .about__main .section-head {
+    margin-bottom: 28px;
+  }
+  .about__text {
+    display: grid;
+    gap: 18px;
+    font-size: clamp(17px, 1.5vw, 18px);
+    line-height: 1.6;
+    color: var(--color-olive-press);
+    max-width: 640px;
+  }
+  .about__text strong {
+    font-weight: 500;
+    color: var(--color-forest-ink);
+  }
+  .principles {
+    display: grid;
+    align-content: start;
+    margin: 0;
+    border-top: 1px solid var(--color-forest-ink);
+  }
+  .principle {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 8px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-mist);
+  }
+  .principle__num {
+    color: var(--color-sage-gray);
+    padding-top: 3px;
+  }
+  .principle__title {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 6px;
+  }
+  .team {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 14px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-mist);
+  }
+  .team__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+  .team__member {
+    display: grid;
+    gap: 4px;
+    padding: 18px 20px;
+  }
+  .team__empty {
+    padding: 18px 20px;
+    border: 1px dashed var(--color-lichen);
+    border-radius: var(--radius-card);
+  }
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

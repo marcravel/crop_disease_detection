@@ -1,0 +1,114 @@
+---
+// No form on purpose: there is no backend to receive submissions.
+// When site.contactEmail is set, a real mailto link is shown.
+import { site } from '../data/site';
+
+const audiences = [
+  { who: 'Growers', what: 'Potato and greenhouse tomato growers in Latvia who want to try Agrilens on their own crops.' },
+  { who: 'Cooperatives', what: 'Groups that could test Agrilens with several members and tell us what matters in practice.' },
+  { who: 'Pilot participants', what: 'Farms willing to use Agrilens during a season and share honest feedback on what works.' },
+  { who: 'Partners', what: 'Advisors, researchers and organizations working on plant health in the Baltics.' },
+];
+
+const mailto = site.contactEmail
+  ? `mailto:${site.contactEmail}?subject=${encodeURIComponent('Agrilens pilot interest')}`
+  : '';
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__intro" data-reveal>
+      <span class="tag">Contact · pilot interest</span>
+      <h2 id="contact-title" class="h2">Help us build Agrilens for real fields.</h2>
+      <p class="lead">
+        We are looking for early pilot partners. If you grow potatoes or greenhouse
+        tomatoes, or work with people who do, we would like to hear from you.
+      </p>
+
+      {mailto ? (
+        <div class="contact__action">
+          <a href={mailto} class="btn btn--primary">
+            Email us about a pilot <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="muted small">{site.contactEmail}</span>
+        </div>
+      ) : (
+        <div class="contact__pending" role="note">
+          <span class="tag">Contact details</span>
+          <p class="small">Contact details will be published here shortly.</p>
+        </div>
+      )}
+    </div>
+
+    <ul class="audiences" role="list" data-reveal style="--reveal-delay: 80ms">
+      {audiences.map((a) => (
+        <li class="audience">
+          <h3 class="audience__who">{a.who}</h3>
+          <p class="muted small">{a.what}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  .contact__intro {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+  .contact__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding-top: 8px;
+  }
+  .contact__pending {
+    display: grid;
+    gap: 6px;
+    padding: 16px 20px;
+    border: 1px dashed var(--color-lichen);
+    border-radius: var(--radius-card);
+    background: var(--color-bone);
+    color: var(--color-olive-press);
+  }
+  .audiences {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 0;
+    background: var(--color-mist);
+    border: 1px solid var(--color-mist);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .audience {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 22px;
+    background: var(--color-linen);
+  }
+  .audience__who {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  @media (max-width: 900px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .audiences {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
